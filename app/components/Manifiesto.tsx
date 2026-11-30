@@ -44,15 +44,13 @@ export default function Manifiesto() {
             <ArrowIcon className="h-[18px] w-[18px]" />
           </Link>
 
-          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-10 md:grid-cols-4">
+          <dl className="mt-12 grid grid-cols-3 gap-2 border-t border-line pt-10 sm:gap-5">
             {credenciales.map((c) => (
               <div key={c.label}>
-                <dt className="display text-4xl text-brand-deep md:text-5xl">
-                  {c.prefijo}
+                <dt className="display whitespace-nowrap text-[clamp(1.35rem,5.5vw,2.85rem)] text-brand-deep">
                   {c.valor}
-                  {c.sufijo}
                 </dt>
-                <dd className="mt-2 text-sm leading-snug text-ink-3">
+                <dd className="mt-2 text-xs leading-snug text-ink-3 sm:text-sm">
                   {c.label}
                 </dd>
               </div>

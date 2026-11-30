@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Section, { Eyebrow, SectionTitle } from "../components/Section";
 import Monogram from "../components/Monogram";
+import ContactForm from "./ContactForm";
 import {
   ArrowIcon,
   InstagramIcon,
@@ -14,7 +15,7 @@ import { contactoIntro, motivosContacto, site, waLink } from "../lib/content";
 export const metadata: Metadata = {
   title: "Contacto",
   description:
-    "Escríbeme por WhatsApp, correo o Instagram. Publicidad para marcas y capacitaciones en oratoria. Venezuela.",
+    `Contacta a Mariangi Saavedra para publicidad, oratoria o eventos en ${site.activeCountries.join(", ")}. Proyectos internacionales y formación online.`,
   alternates: { canonical: "/contacto" },
 };
 
@@ -33,11 +34,26 @@ export default function ContactoPage() {
           <p className="mx-auto mt-6 max-w-[60ch] text-white/75 md:mx-0">
             {contactoIntro.texto}
           </p>
+          <p className="mx-auto mt-4 max-w-[65ch] text-sm text-brand-soft md:mx-0">
+            Plazas activas: {site.activeCountries.join(" · ")} · Disponible para proyectos internacionales y modalidad online global.
+          </p>
         </div>
       </section>
 
-      {/* Motivos: cada uno precarga un mensaje distinto en WhatsApp */}
       <Section>
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.45fr] lg:items-start lg:gap-14">
+          <div>
+            <SectionTitle>Cuéntame sobre tu proyecto</SectionTitle>
+            <p className="mt-5 max-w-[48ch] text-ink-3">
+              Completa el formulario para preparar tu mensaje y enviarlo desde WhatsApp.
+            </p>
+          </div>
+          <ContactForm />
+        </div>
+      </Section>
+
+      {/* Motivos: cada uno precarga un mensaje distinto en WhatsApp */}
+      <Section tone="tint">
         <div className="max-w-3xl text-center md:text-left">
           <Eyebrow>Empecemos por lo más rápido</Eyebrow>
           <SectionTitle>¿Sobre qué me escribes?</SectionTitle>
@@ -74,7 +90,7 @@ export default function ContactoPage() {
       </Section>
 
       {/* Datos directos */}
-      <Section tone="tint">
+      <Section>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <a
             href={waLink()}
@@ -127,8 +143,7 @@ export default function ContactoPage() {
 
         <p className="mt-10 flex items-center justify-center gap-2.5 text-ink-3 md:justify-start">
           <PinIcon className="h-5 w-5 shrink-0 text-brand-deep" />
-          {site.location} — disponible para trabajos en toda Venezuela,
-          presencial y remoto.
+          {site.location} · Disponible para proyectos internacionales y formación online.
         </p>
       </Section>
     </>

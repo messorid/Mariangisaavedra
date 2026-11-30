@@ -1,34 +1,37 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import PageHero from "../components/PageHero";
 import Section, { Eyebrow, Lead, SectionTitle } from "../components/Section";
 import Marquee from "../components/Marquee";
 import CtaBanner from "../components/CtaBanner";
 import Scroller from "../components/Scroller";
-import Portrait from "../components/Portrait";
 import { ArrowIcon, CheckIcon, InstagramIcon, PlayIcon } from "../components/Icons";
 import {
   fotos,
+  fotosPortafolio,
   imagenDeMarca,
   planes,
   reels,
   serviciosPublicidad,
   site,
-  testimonio,
+  testimonios,
   waLink,
 } from "../lib/content";
 
 export const metadata: Metadata = {
   title: "Publicidad para tu marca",
   description:
-    "Planes de publicidad desde $300: reels, stories y voz comercial. Host de eventos, Voice Over y Alcance 360. Exclusividad sectorial en el plan Embajadora PRO.",
+    "Campañas audiovisuales, locución comercial, hosting y publicidad exterior. Explora los planes de Mariangi Saavedra y solicita una cotización por WhatsApp.",
   alternates: { canonical: "/publicidad" },
 };
 
-/**
- * Rama Publicidad. Orden pensado para quien viene a contratar:
- * planes (con precio) → servicios sueltos → resultados que lo respaldan.
- */
+const galeriaHosting = [
+  { foto: fotosPortafolio.galaFedecamaras, nombre: "Cena de gala · Fedecámaras Barinas" },
+  { foto: fotosPortafolio.fiat, nombre: "FIAT" },
+  { foto: fotosPortafolio.mundoPlast, nombre: "Mundo Plast" },
+];
+
 export default function PublicidadPage() {
   return (
     <>
@@ -44,7 +47,7 @@ export default function PublicidadPage() {
               href="#planes"
               className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-deep px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-ink-2"
             >
-              Ver planes y precios
+              Ver planes
               <ArrowIcon className="h-[18px] w-[18px]" />
             </a>
             <a
@@ -63,8 +66,7 @@ export default function PublicidadPage() {
           <Eyebrow>Planes</Eyebrow>
           <SectionTitle>Elige tu plan</SectionTitle>
           <Lead>
-            Tres planes según el alcance que necesites. Todos los montos están
-            en dólares.
+            Tres planes según el alcance que necesites. Pide tu presupuesto por WhatsApp.
           </Lead>
         </div>
 
@@ -91,14 +93,6 @@ export default function PublicidadPage() {
               >
                 {plan.nombre}
               </h3>
-
-              <p
-                className={`display mt-5 text-5xl ${
-                  plan.destacado ? "text-brand-soft" : "text-brand-deep"
-                }`}
-              >
-                ${plan.precio}
-              </p>
 
               <p
                 className={`mt-4 text-sm ${
@@ -135,7 +129,7 @@ export default function PublicidadPage() {
               <div className="mt-auto pt-8">
                 <a
                   href={waLink(
-                    `¡Hola Mariangi! Me interesa el ${plan.nombre} ($${plan.precio}). ¿Me cuentas más?`
+                    `¡Hola Mariangi! Me interesa el ${plan.nombre}. ¿Me envías una cotización?`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -169,14 +163,25 @@ export default function PublicidadPage() {
                 href={waLink(s.mensaje)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full cursor-pointer flex-col rounded-2xl border border-line bg-white p-7 transition-colors duration-200 hover:border-brand hover:bg-brand-tint"
+                className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors duration-200 hover:border-brand hover:bg-brand-tint"
               >
-                <h3 className="display text-2xl text-ink">{s.titulo}</h3>
-                <p className="mt-3 text-sm text-ink-3">{s.texto}</p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-brand-deep">
-                  Cotizar
-                  <ArrowIcon className="h-[18px] w-[18px] transition-transform duration-200 group-hover:translate-x-1" />
-                </span>
+                <div className="relative aspect-[4/3] bg-brand-tint">
+                  <Image
+                    src={s.foto.src}
+                    alt={s.foto.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="display text-2xl text-ink">{s.titulo}</h3>
+                  <p className="mt-3 text-sm text-ink-3">{s.texto}</p>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-brand-deep">
+                    Cotizar mi servicio
+                    <ArrowIcon className="h-[18px] w-[18px] transition-transform duration-200 group-hover:translate-x-1" />
+                  </span>
+                </div>
               </a>
             </li>
           ))}
@@ -195,7 +200,7 @@ export default function PublicidadPage() {
         </div>
 
         <Scroller as="ul" label="Reels destacados" cols="md:grid-cols-3 xl:grid-cols-5" itemWidth="[&>*]:basis-[68%] sm:[&>*]:basis-[40%] md:[&>*]:basis-auto" className="mt-12">
-          {reels.map((reel, i) => (
+          {reels.map((reel) => (
             <li key={reel.url}>
               <a
                 href={reel.url}
@@ -203,11 +208,15 @@ export default function PublicidadPage() {
                 rel="noopener noreferrer"
                 className="group block cursor-pointer overflow-hidden rounded-2xl border border-line bg-white transition-colors duration-200 hover:border-brand"
               >
-                <Portrait
-                  className="aspect-[9/16] w-full"
-                  sizes="(max-width: 640px) 100vw, 20vw"
-                  label={`Reel ${i + 1}`}
-                />
+                <div className="relative aspect-[9/16] w-full bg-brand-tint">
+                  <Image
+                    src={`/images/portafolio/${reel.portada}.webp`}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 68vw, (max-width: 1280px) 33vw, 20vw"
+                    className="object-cover object-top"
+                  />
+                </div>
                 <div className="p-5">
                   {reel.nota ? (
                     <p className="text-sm font-semibold text-ink">{reel.nota}</p>
@@ -224,23 +233,24 @@ export default function PublicidadPage() {
           ))}
         </Scroller>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-          <figure className="rounded-3xl bg-ink p-8 text-white md:p-10">
-            <blockquote
-              className="text-2xl leading-snug md:text-3xl"
-              style={{ fontFamily: "var(--font-accent)" }}
-            >
-              «{testimonio.texto}»
-            </blockquote>
-            <figcaption className="mt-6 text-sm text-white/75">
-              <span className="font-semibold text-brand-soft">
-                {testimonio.autor}
-              </span>
-              {" · "}
-              {testimonio.cargo}
-            </figcaption>
-          </figure>
+        <div className="mt-16">
+          <SectionTitle>Testimonios de clientes</SectionTitle>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {testimonios.map((testimonio) => (
+              <figure key={testimonio.autor} className="flex flex-col rounded-3xl bg-ink p-8 text-white md:p-10">
+                <blockquote className="text-xl leading-snug" style={{ fontFamily: "var(--font-accent)" }}>
+                  «{testimonio.texto}»
+                </blockquote>
+                <figcaption className="mt-auto pt-6 text-sm text-white/75">
+                  <span className="font-semibold text-brand-soft">{testimonio.autor}</span>
+                  {" · "}{testimonio.cargo}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
 
+        <div className="mt-8">
           <div className="rounded-3xl border border-line bg-white p-8 md:p-10">
             <h3 className="eyebrow text-ink-3">Sectores en los que he trabajado</h3>
             <ul className="mt-5 flex flex-wrap gap-2.5">
@@ -264,6 +274,22 @@ export default function PublicidadPage() {
             </a>
           </div>
         </div>
+      </Section>
+
+      <Section>
+        <SectionTitle>Hosting y conducción</SectionTitle>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-3">
+          {galeriaHosting.map(({ foto, nombre }) => (
+            <li key={nombre}>
+              <figure>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                  <Image src={foto.src} alt={foto.alt} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover object-top" />
+                </div>
+                <figcaption className="mt-3 text-sm font-semibold text-ink">{nombre}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Marquee />

@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
         destination: "/capacitaciones/in-company/:slug",
         permanent: true,
       },
+      {
+        source: "/capacitaciones/in-company/:slug(oratoria-en-ventas|oratoria-para-equipos)",
+        destination: "/capacitaciones/in-company/habilidades-blandas",
+        permanent: true,
+      },
     ];
   },
 };

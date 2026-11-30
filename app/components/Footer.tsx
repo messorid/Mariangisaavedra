@@ -5,7 +5,7 @@ import { InstagramIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 
 export default function Footer() {
   return (
-    <footer className="fondo fondo-oscuro relative overflow-hidden bg-ink text-white">
+    <footer className="bg-[#251d2b] bg-linear-to-br from-ink to-[#3b2b40] text-white">
       <div className="relative mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
@@ -102,6 +102,12 @@ export default function Footer() {
               </li>
             </ul>
             <p className="mt-4 text-sm text-white/50">{site.location}</p>
+            <p className="mt-2 text-sm text-white/75">
+              Plazas activas · {site.activeCountries.join(" · ")}
+            </p>
+            <p className="mt-2 text-sm text-white/65">
+              Proyectos internacionales y formación online
+            </p>
           </div>
         </div>
 

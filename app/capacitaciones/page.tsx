@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "../components/PageHero";
-import Section, { Eyebrow, Lead, SectionTitle } from "../components/Section";
+import Section, { Eyebrow, SectionTitle } from "../components/Section";
 import CtaBanner from "../components/CtaBanner";
 import Portrait from "../components/Portrait";
 import { ArrowIcon, CheckIcon } from "../components/Icons";
 import {
   fotos,
   metodologia,
+  metricas,
   pruebaFormacion,
   ramasCapacitacion,
   vip,
@@ -16,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Capacitaciones en oratoria y comunicación",
   description:
-    "Capacitaciones personalizadas uno a uno, In Company y grupales, y conferencias. Locución + Coaching + PNL. Más de 200 profesionales capacitados.",
+    `Capacitaciones personalizadas uno a uno, In Company y grupales, y conferencias. ${metricas.formacion} profesionales capacitados.`,
   alternates: { canonical: "/capacitaciones" },
 };
 
@@ -46,12 +47,12 @@ export default function CapacitacionesPage() {
               Capacitación personalizada
               <ArrowIcon className="h-[18px] w-[18px]" />
             </Link>
-            <a
-              href="#opciones"
+            <Link
+              href={`${personalizada.href}#niveles`}
               className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/10"
             >
-              Ver las 3 opciones
-            </a>
+              Ver los 3 niveles
+            </Link>
           </>
         }
       />
@@ -153,7 +154,6 @@ export default function CapacitacionesPage() {
           <div className="text-center lg:text-left">
             <Eyebrow>Mi metodología, en todas las opciones</Eyebrow>
             <SectionTitle>{metodologia.titulo}</SectionTitle>
-            <Lead>{metodologia.texto}</Lead>
           </div>
 
           <ol className="grid gap-4 sm:grid-cols-2">

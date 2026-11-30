@@ -2,7 +2,7 @@
  * Contenido centralizado del sitio.
  *
  * FUENTES (todo lo de aquí sale de documentos reales, nada inventado):
- *  - public/MEDIA KIT MS 2026 .pdf      → rama "Publicidad"
+ *  - referencias/MEDIA KIT MS 2026 .pdf      → rama "Publicidad"
  *  - public/VISUAL CURRICULUM.pdf       → trayectoria y formación
  *  - public/WEB Mariangisaavedra.com.docx → arquitectura de las dos ramas
  *
@@ -11,7 +11,7 @@
  *  - Capacitaciones  → /capacitaciones, dividida en tres subpáginas que no se
  *    solapan: Personalizadas (destacada), In Company y grupales, Conferencias.
  *
- * Los campos marcados con TODO necesitan confirmación de Mariangi.
+ * Las correcciones finales de Mariangi prevalecen sobre los materiales originales.
  */
 
 /* ─────────────────────────────  Identidad  ───────────────────────────── */
@@ -22,6 +22,7 @@ export const site = {
   roles: ["Host", "Locutora", "Imagen de Marcas", "Coach de Oratoria"],
   yearsOfExperience: 13,
   location: "Barinas, Venezuela",
+  activeCountries: ["Venezuela", "Argentina", "Colombia"],
   instagram: "https://instagram.com/mariangisaavedra",
   instagramHandle: "@mariangisaavedra",
   email: "mariangisaavedra@gmail.com",
@@ -86,7 +87,7 @@ export const ramasCapacitacion: RamaCapacitacion[] = [
     href: "/capacitaciones/personalizadas",
     nombre: "Personalizadas",
     para: "Para ti",
-    resumen: "Uno a uno conmigo, con un plan hecho a tu medida.",
+    resumen: "Uno a uno conmigo.",
     destacada: true,
   },
   {
@@ -138,9 +139,9 @@ export const ramas = {
     texto:
       "Como Voz e Imagen de Marcas me convierto en el rostro y el sonido que transmite confianza, profesionalismo y cercanía a tu público objetivo.",
     puntos: [
-      "Campañas en redes: reels y stories",
+      "Campañas audiovisuales para redes sociales, web y TV",
       "Locución y voz comercial",
-      "Host de eventos",
+      "Host de eventos corporativos y especiales",
     ],
     cta: "Ver planes de publicidad",
   },
@@ -163,16 +164,21 @@ export const manifiesto = {
     "Creo firmemente en el poder de la comunicación y en la capacidad de un mensaje que, entregado con criterio y convicción, puede transformar cualquier circunstancia.",
   /** En la portada va un solo párrafo: el resto de la historia está en /sobre-mi. */
   texto:
-    "Soy Mariangi Saavedra, profesional de la Voz, una Comunicadora apasionada. Mi misión es sencilla: motivar, enseñar y compartir mi admiración por el arte de comunicarnos, brindando herramientas que fortalecen las conexiones en todos los ámbitos.",
+    "Soy Mariangi Saavedra, profesional de la voz y coach de oratoria. Mi misión es transformar la manera en que líderes y marcas se comunican, brindando técnicas de alto impacto que fortalecen los vínculos humanos y potencian cada escenario.",
 };
 
 /* ────────────────────────  Credibilidad (home)  ──────────────────────── */
 
+export const metricas = {
+  marcas: "+390",
+  formacion: "+500",
+  nivelUno: "+99",
+};
+
 export const credenciales = [
-  { valor: "13", sufijo: " años", label: "De trayectoria profesional" },
-  { valor: "200", prefijo: "+", label: "Profesionales capacitados" },
-  { valor: "4", label: "Emisoras de radio" },
-  { valor: "14,68", sufijo: "%", label: "Tasa de interacción" },
+  { valor: `${site.yearsOfExperience} años`, label: "De trayectoria profesional" },
+  { valor: metricas.marcas, label: "Marcas impulsadas" },
+  { valor: metricas.formacion, label: "Personas capacitadas" },
 ];
 
 /* ──────────────────────────  RAMA 1 · Publicidad  ────────────────────── */
@@ -181,17 +187,19 @@ export const credenciales = [
 /** URLs reales extraídas de los hipervínculos de los PDF. */
 
 export const reels = [
-  { url: "https://www.instagram.com/reel/C4dTsJ5AmHZ/", nota: "" },
+  { url: "https://www.instagram.com/reel/C4dTsJ5AmHZ/", nota: "", portada: "campana-video" },
   {
     url: "https://www.instagram.com/reel/DO895ohEW6D/",
     nota: "Más de 16.000 visualizaciones",
+    portada: "reel-fiat",
   },
   {
     url: "https://www.instagram.com/reel/DRnI848ge1D/",
     nota: "Alcance de más de 18.000 cuentas y 37.000 reproducciones",
+    portada: "reel-marca",
   },
-  { url: "https://www.instagram.com/reel/DRumq6iEXrf/", nota: "" },
-  { url: "https://www.instagram.com/reel/DZFkOEiRZCV/", nota: "" },
+  { url: "https://www.instagram.com/reel/DRumq6iEXrf/", nota: "", portada: "reel-mundo-plast" },
+  { url: "https://www.instagram.com/reel/DZFkOEiRZCV/", nota: "Farmacia Santa Rosa", portada: "farmacia-santa-rosa" },
 ];
 
 /* ──────────────────────────  Planes (Media Kit)  ─────────────────────── */
@@ -199,14 +207,12 @@ export const reels = [
 export const planes = [
   {
     nombre: "Plan Focus",
-    precio: 300,
     incluye: ["1 Reel comercial", "Difusión en Historias"],
     texto: "Ideal para impacto inmediato y presencia de marca.",
     destacado: false,
   },
   {
     nombre: "Plan Evolución",
-    precio: 500,
     incluye: ["2 Reels", "1 Carrete de fotos profesionales"],
     texto:
       "Diseñado para marcas que buscan estética y narrativa visual recurrente.",
@@ -214,7 +220,6 @@ export const planes = [
   },
   {
     nombre: "Plan Embajadora PRO",
-    precio: 750,
     incluye: [
       "3 Reels",
       "Set de fotos",
@@ -229,93 +234,97 @@ export const planes = [
   },
 ];
 
-/**
- * Servicios que se cotizan sin contratar un plan. Unifica lo que el media kit
- * separaba en "cotizar por separado" y "otros servicios". La "Formación PRO"
- * del media kit ya no va aquí: vive en la rama Capacitaciones.
- *
- * Los textos de Voice Over y Stories son BORRADOR (el media kit solo da el
- * nombre del servicio). Validar con Mariangi.
- */
+const fotoPortafolio = (archivo: string, alt: string) => ({
+  src: `/images/portafolio/${archivo}.webp`,
+  alt,
+});
+
+export const fotosPortafolio = {
+  galaFedecamaras: fotoPortafolio("host-fedecamaras", "Mariangi con los asistentes a la cena de gala de Fedecámaras Barinas"),
+  fiat: fotoPortafolio("evento-fiat", "Mariangi en un evento de FIAT"),
+  mundoPlast: fotoPortafolio("evento-mundo-plast", "Mariangi en un evento de Mundo Plast"),
+  microfono: fotoPortafolio("locucion", "Mariangi hablando con un micrófono"),
+  farmacia: fotoPortafolio("farmacia-santa-rosa", "Pieza de la campaña de Farmacia Santa Rosa"),
+  campanaAudiovisual: fotoPortafolio("campana-video", "Mariangi en una campaña audiovisual para una marca"),
+  conferencias: fotoPortafolio("conferencias-publico", "Mariangi junto a participantes de una actividad formativa"),
+  equipos: fotoPortafolio("formacion-equipos", "Grupo de participantes del portafolio de formación de Mariangi"),
+};
+
 export const serviciosPublicidad = [
   {
     titulo: "Host de eventos",
     texto: "Conducción profesional para eventos corporativos y especiales.",
+    foto: fotosPortafolio.galaFedecamaras,
     mensaje:
       "¡Hola Mariangi! Quiero consultar tu disponibilidad como host para un evento.",
   },
   {
     titulo: "Voice Over",
-    texto: "Voz comercial para cuñas de radio, videos y comerciales de tu marca.",
+    texto: "Voz comercial para jingles, demos, cuñas, e-learning, documentales y piezas de radio, TV, redes sociales o web.",
+    foto: fotosPortafolio.microfono,
     mensaje: "¡Hola Mariangi! Necesito una cotización de Voice Over / locución.",
   },
   {
-    titulo: "Stories",
-    texto: "Difusión puntual de tu marca en mis historias de Instagram.",
-    mensaje: "¡Hola Mariangi! Quiero cotizar difusión en tus Stories.",
+    titulo: "Videos",
+    texto: "Creación de contenido audiovisual: reels, stories, en vivo y campañas digitales para tu marca.",
+    foto: fotosPortafolio.campanaAudiovisual,
+    mensaje: "¡Hola Mariangi! Quiero cotizar la creación de videos para mi marca.",
   },
   {
     titulo: "Alcance 360",
-    texto:
-      "Publicidad de alto impacto en Radio, Pantallas LED y Locución profesional.",
+    texto: "Gestión publicitaria de alto impacto en medios tradicionales y exteriores: radio FM, vallas y pantallas LED.",
+    foto: fotosPortafolio.farmacia,
     mensaje: "¡Hola Mariangi! Me interesa el servicio Alcance 360.",
   },
 ];
 
-export const testimonio = {
-  texto:
-    "No es solo la campaña, es la conexión y experiencia con el cliente. ¡Gran trabajo!",
-  autor: "Karina He",
-  cargo: "CEO, Mundo Plast",
-};
+export const testimonios = [
+  {
+    texto: "Queremos agradecer tu apoyo con los videos publicitarios de nuestra empresa Mundoplast, por tu carisma que conecta emocionalmente con todo nuestro público, y todo el valor que nos aporta con el mensaje que trasmites hacia nuestros clientes.",
+    autor: "Karina He",
+    cargo: "CEO, Mundo Plast",
+  },
+  {
+    texto: "Mariangi Saavedra es una excelente profesional que reúne todas las condiciones para el trabajo que se le asignó que dicho sea de paso lo cumplió tal cual estaba programado.",
+    autor: "Miguel Hidalgo",
+    cargo: "Gerente comercial del Grupo Automotriz Nemer",
+  },
+];
 
 /* ───────────────────────  RAMA 2 · Capacitaciones  ───────────────────── */
 
 /* ─────────────  2.1 · Personalizadas (producto VIP, uno a uno)  ──────── */
 
-/**
- * Producto insignia y subpágina destacada: /capacitaciones/personalizadas.
- * Todo lo de aquí es SOLO uno a uno; nada de grupos, para que no se mezcle
- * con /capacitaciones/in-company.
- *
- * Los TRES PASOS del proceso son los que indicó Mariangi, textuales.
- * BORRADOR pendiente de validación:
- *  - el contenido de los tres niveles (ella dio solo "Nivel 1/2/3"),
- *  - la descripción de las dos formas (ella dio solo los nombres),
- *  - paraQuien / incluye / ideal.
- */
+const modulosNivelUno = [
+  "Módulo 01: Comunicación verbal",
+  "Módulo 02: Comunicación no verbal",
+  "Módulo 03: Diseño de discurso",
+  "Módulo 04: Manejo del miedo escénico",
+];
+
 export const vip = {
   eyebrow: "VIP · Uno a uno",
   titulo: "Capacitación",
   destacado: "personalizada",
-  lead: "Acompañamiento uno a uno, diseñado sobre tu punto de partida real y no sobre un programa genérico.",
-  texto:
-    "Es el formato más exclusivo que ofrezco: agenda cerrada, plan hecho a tu medida y seguimiento directo conmigo.",
+  lead: "Entrenamiento 1 a 1 diseñado sobre tu punto de partida real. A través de 4 módulos clave, dominaremos juntos las herramientas comunicacionales que te llevarán a proyectar seguridad y alcanzar tus objetivos.",
   mensaje:
-    "¡Hola Mariangi! Me interesa la capacitación personalizada VIP. ¿Agendamos la reunión exploratoria?",
+    "¡Hola Mariangi! Quiero reservar mi cupo en el Nivel 1 de Oratoria Personalizada. ¿Me cuentas la disponibilidad y las modalidades?",
+  cta: "Reservar mi cupo en Nivel 1",
 
   paraQuien:
     "Profesionales y directivos que necesitan resultados concretos en poco tiempo, y quien prefiere trabajar sus bloqueos en privado.",
 
-  /** Las dos variantes que nombró Mariangi. Descripción: BORRADOR. */
   formas: [
     {
       nombre: "Oratoria Express",
       texto:
-        "Para preparar algo concreto y cercano: una presentación, una entrevista o un discurso.",
+        "Domina los 4 módulos en una semana intensiva. Ideal para preparar con urgencia una presentación, entrevista o discurso clave.",
     },
     {
-      nombre: "Oratoria con acompañamiento",
+      nombre: "Oratoria con Acompañamiento",
       texto:
-        "Un proceso completo por niveles, con seguimiento directo entre sesión y sesión.",
+        "Un proceso progresivo módulo por módulo (1 sesión semanal), con asignación de prácticas y seguimiento directo por WhatsApp.",
     },
-  ],
-
-  incluye: [
-    "Diagnóstico inicial de tu comunicación",
-    "Plan de trabajo a tu medida",
-    "Ejercicios prácticos entre sesiones",
-    "Retroalimentación grabada de tus intervenciones",
   ],
 
   ideal: [
@@ -324,67 +333,64 @@ export const vip = {
     "Superar el miedo escénico sin exponerte ante un grupo",
   ],
 
-  /** Indicado por Mariangi, textual. */
-  proceso: [
-    {
-      n: "01",
-      titulo: "Reunión exploratoria",
-      texto:
-        "Nos sentamos a conversar para entender dónde estás, qué necesitas comunicar y ante quién.",
-    },
-    {
-      n: "02",
-      titulo: "Diagnóstico de debilidades",
-      texto:
-        "Identifico con precisión qué está frenando tu comunicación: técnica, estructura, presencia o seguridad.",
-    },
-    {
-      n: "03",
-      titulo: "Propuesta de capacitación",
-      texto:
-        "Diseño una propuesta de capacitación hecha para lograr cambios reales en tu equipo.",
-    },
-  ],
+  diagnostico: "Diagnóstico inicial: Evaluación de tu punto de partida.",
+  cierreNivelUno:
+    "Consecución de objetivos: Entrenamiento con metodología 100% teórico-práctica durante toda la formación.",
+  modulosNivelUno,
 
   niveles: [
     {
       n: "Nivel 1",
       nombre: "Fundamentos",
-      para: "Para quien necesita perder el miedo y hacerse entender.",
-      incluye: [
-        "Respiración, dicción y proyección",
-        "Manejo del miedo escénico",
-        "Estructura básica de un mensaje",
-        "Postura y lenguaje corporal",
-      ],
-      resultado: "Hablar sin bloquearte y que se te entienda a la primera.",
+      estado: `Más solicitado · ${metricas.nivelUno} casos de éxito`,
+      para: "Para quienes desean superar el miedo escénico, estructurar sus ideas y proyectar seguridad desde cero.",
+      incluye: modulosNivelUno,
+      resultado: "Hablar con claridad, dominio escénico y total seguridad en cualquier entorno.",
     },
     {
       n: "Nivel 2",
-      nombre: "Dominio",
-      para: "Para quien ya habla en público y quiere sostener la atención.",
+      nombre: "Dominio y Proyección",
+      estado: "Próximamente · Nivel intermedio",
+      para: "Diseñado para quienes ya dominan las bases y buscan persuadir, conectar emocionalmente y sostener la atención de audiencias exigentes.",
       incluye: [
-        "Storytelling aplicado a tu contexto",
-        "Dominio de escenario y del espacio",
-        "Improvisación y manejo de imprevistos",
-        "Lectura del público y ajuste en vivo",
+        "Narrativa persuasiva y conexión con la audiencia",
+        "Manejo del espacio, ritmo e improvisación",
+        "Lectura del público y adaptación en vivo",
       ],
-      resultado: "Sostener a una sala completa de principio a fin.",
+      resultado: "Liderar conversaciones y presentaciones manteniendo el interés de principio a fin.",
     },
     {
       n: "Nivel 3",
-      nombre: "Alto impacto",
-      para: "Para quien comunica desde una posición de autoridad.",
+      nombre: "Alto Impacto y Autoridad",
+      estado: "Próximamente · Nivel avanzado",
+      para: "Entrenamiento superior para líderes, voceros y figuras públicas que comunican desde una posición de influencia.",
       incluye: [
-        "Presencia ejecutiva y voz de mando",
-        "Mensajes complejos en formato breve",
-        "Entrevistas y medios de comunicación",
-        "Preparación de conferencias y ponencias",
+        "Presencia ejecutiva y voz de autoridad",
+        "Vocería en medios, entrevistas y escenarios masivos",
+        "Preparación estratégica de conferencias",
       ],
-      resultado: "Una voz reconocible que abre puertas y deja huella.",
+      resultado: "Una voz reconocible que abre puertas, posiciona tu marca y deja huella.",
     },
   ],
 };
+
+export const procesoEmpresas = [
+  {
+    n: "01",
+    titulo: "Reunión exploratoria",
+    texto: "Nos sentamos a conversar para entender dónde estás, qué necesitas comunicar y ante quién.",
+  },
+  {
+    n: "02",
+    titulo: "Diagnóstico de debilidades",
+    texto: "Identifico con precisión qué está frenando tu comunicación: técnica, estructura, presencia o seguridad.",
+  },
+  {
+    n: "03",
+    titulo: "Propuesta de capacitación",
+    texto: "Adaptamos un programa existente a tus requerimientos o diseñamos una formación desde cero para lograr resultados reales en tu equipo.",
+  },
+];
 
 /* ─────────────────────  2.2 · In Company y grupales  ─────────────────── */
 
@@ -443,17 +449,7 @@ export const formatosGrupales = [
   },
 ];
 
-/**
- * Temas de capacitación para empresas y grupos. Cada uno tiene su propia
- * página en /capacitaciones/in-company/[slug].
- *
- * Los nombres de los 7 temas salen textualmente del documento de Mariangi.
- * El desarrollo de cada ficha (objetivo, beneficios, contenidos, resultados) es
- * un BORRADOR redactado a partir de su metodología (Locución + Coaching + PNL)
- * y de la estructura de "Portafolio comercial" que pide su propio documento.
- * Debe validarlo antes de publicar: ver `borrador` en cada ficha.
- */
-export type Tema = {
+type Tema = {
   slug: string;
   nombre: string;
   texto: string;
@@ -461,16 +457,13 @@ export type Tema = {
   objetivo: string;
   publico: string;
   beneficios: string[];
-  contenidos: string[];
-  resultados: string[];
-  borrador: boolean;
 };
 
 export const temas: Tema[] = [
   {
     slug: "oratoria-gerencial",
     nombre: "Oratoria Gerencial",
-    texto: "Presencia y autoridad comunicacional para posiciones de liderazgo.",
+    texto: "Presencia, persuasión y autoridad comunicacional para directivos, gerentes y líderes de equipo.",
     eje: "Liderazgo",
     objetivo:
       "Desarrollar la presencia y la autoridad comunicacional que exige una posición de liderazgo, para que el mensaje del gerente se sostenga tanto en una reunión de directorio como frente a todo el equipo.",
@@ -482,106 +475,22 @@ export const temas: Tema[] = [
       "Transmitir decisiones difíciles con claridad",
       "Ganar credibilidad frente a pares y superiores",
     ],
-    contenidos: [
-      "Presencia ejecutiva: postura, mirada y manejo del espacio",
-      "Voz de mando: proyección, ritmo y uso del silencio",
-      "Estructura de un mensaje directivo",
-      "Comunicación de decisiones y cambios organizacionales",
-      "Manejo de preguntas incómodas y objeciones internas",
-    ],
-    resultados: [
-      "Reuniones más cortas y con decisiones claras",
-      "Mayor adhesión del equipo a las directrices",
-      "Discurso institucional coherente hacia afuera",
-    ],
-    borrador: true,
-  },
-  {
-    slug: "oratoria-en-ventas",
-    nombre: "Oratoria en Ventas",
-    texto: "Discurso persuasivo orientado al cierre y a la relación comercial.",
-    eje: "Comercial",
-    objetivo:
-      "Convertir la conversación comercial en un proceso con estructura: abrir, generar interés, manejar la objeción y cerrar, sin sonar a guion memorizado.",
-    publico:
-      "Equipos comerciales, vendedores de piso, representantes y emprendedores que venden su propio servicio.",
-    beneficios: [
-      "Un discurso propio, no un guion recitado",
-      "Manejo de objeciones sin ponerse a la defensiva",
-      "Cierres más naturales y menos forzados",
-      "Confianza en la primera conversación con el cliente",
-    ],
-    contenidos: [
-      "Apertura y construcción de rapport",
-      "Detección de necesidad real mediante preguntas",
-      "Argumentación por beneficio, no por característica",
-      "Tratamiento de objeciones frecuentes",
-      "Técnicas de cierre y seguimiento",
-    ],
-    resultados: [
-      "Mayor tasa de conversión en la conversación comercial",
-      "Discurso homogéneo en todo el equipo de ventas",
-      "Menos abandono frente a la primera objeción",
-    ],
-    borrador: true,
-  },
-  {
-    slug: "oratoria-para-equipos",
-    nombre: "Oratoria para Trabajo en Equipos",
-    texto: "Comunicación interna, coordinación y claridad entre pares.",
-    eje: "Habilidades Blandas",
-    objetivo:
-      "Mejorar la calidad de la comunicación entre pares para que la información no se pierda, no se distorsione y no genere retrabajo.",
-    publico:
-      "Equipos de trabajo, departamentos que dependen unos de otros y grupos con alta rotación de información.",
-    beneficios: [
-      "Menos malentendidos y retrabajo",
-      "Reuniones internas más productivas",
-      "Petición y entrega de tareas con criterios claros",
-      "Mejor clima entre áreas",
-    ],
-    contenidos: [
-      "Escucha activa y verificación del mensaje",
-      "Cómo pedir y cómo entregar una tarea",
-      "Feedback entre pares sin desgaste",
-      "Comunicación en reuniones: aportar sin dispersar",
-      "Acuerdos y cierre de conversaciones",
-    ],
-    resultados: [
-      "Reducción de errores por mala comunicación",
-      "Coordinación más ágil entre áreas",
-      "Equipos que resuelven sin escalar todo al jefe",
-    ],
-    borrador: true,
   },
   {
     slug: "comunicacion-asertiva",
     nombre: "Comunicación Asertiva",
-    texto: "Decir lo necesario, en el momento justo y de la forma correcta.",
+    texto: "Herramientas prácticas para decir lo necesario, en el momento justo y fortalecer el trabajo en equipo.",
     eje: "Habilidades Blandas",
     objetivo:
       "Dar herramientas para expresar lo que se necesita decir sin agresividad y sin sumisión, sosteniendo la relación y el objetivo al mismo tiempo.",
     publico:
-      "Cualquier profesional o equipo que necesite conversaciones difíciles: liderazgo, atención al público, áreas en tensión.",
+      "Cualquier profesional o equipo que necesite manejar conversaciones difíciles: liderazgo, atención al público, áreas de tensión.",
     beneficios: [
       "Decir que no sin romper la relación",
       "Plantear un desacuerdo sin escalarlo",
       "Poner límites con claridad y respeto",
       "Bajar el desgaste emocional del día a día",
     ],
-    contenidos: [
-      "Los tres estilos: pasivo, agresivo y asertivo",
-      "Lenguaje en primera persona",
-      "Cómo estructurar una conversación difícil",
-      "Manejo de la reacción emocional propia y ajena",
-      "Herramientas de PNL aplicadas a la conversación",
-    ],
-    resultados: [
-      "Conflictos que se resuelven antes de escalar",
-      "Mejor clima laboral",
-      "Conversaciones difíciles que dejan de postergarse",
-    ],
-    borrador: true,
   },
   {
     slug: "atencion-al-cliente",
@@ -598,19 +507,6 @@ export const temas: Tema[] = [
       "Lenguaje que resuelve en vez de excusarse",
       "Percepción de marca más profesional",
     ],
-    contenidos: [
-      "El primer contacto: los primeros 30 segundos",
-      "Tono, ritmo y vocabulario de servicio",
-      "Qué decir y qué no decir ante un reclamo",
-      "Recuperación del cliente molesto",
-      "Cierre de la atención y despedida",
-    ],
-    resultados: [
-      "Menos reclamos por trato",
-      "Experiencia consistente en todos los turnos",
-      "Personal con criterio para resolver en el momento",
-    ],
-    borrador: true,
   },
   {
     slug: "atencion-al-cliente-call-center",
@@ -623,154 +519,106 @@ export const temas: Tema[] = [
       "Operadores de call center, soporte telefónico, televentas y cobranzas.",
     beneficios: [
       "Voz clara y sostenida durante toda la jornada",
-      "Guion que suena natural, no leído",
-      "Control de la llamada sin sonar cortante",
-      "Menos fatiga vocal",
+      "Conexión con el cliente y dominio de la conversación",
+      "Manejo de guiones de venta, cobro y reclamos",
+      "Menos fatiga vocal y emocional",
     ],
-    contenidos: [
-      "Técnica vocal aplicada al teléfono: respiración y dicción",
-      "Cuidado e higiene de la voz en jornadas largas",
-      "Cómo leer un guion sin que se note",
-      "Control del tiempo y del rumbo de la llamada",
-      "Manejo del cliente alterado por teléfono",
-    ],
-    resultados: [
-      "Llamadas más cortas y mejor resueltas",
-      "Mayor satisfacción en encuestas post-llamada",
-      "Menos ausentismo por afonía y fatiga vocal",
-    ],
-    borrador: true,
   },
   {
     slug: "habilidades-blandas",
-    nombre: "Habilidades Blandas",
+    nombre: "Habilidades Blandas y Formación Corporativa",
     texto:
-      "Liderazgo, motivación, sentido de pertenencia y gestión de conflictos.",
+      "Liderazgo, motivación, sentido de pertenencia y programas a la medida.",
     eje: "Habilidades Blandas",
     objetivo:
-      "Trabajar las competencias que sostienen el desempeño de un equipo más allá de la parte técnica: liderazgo, motivación, pertenencia y manejo de conflictos.",
+      "Diseñamos tu capacitación desde cero, integrando técnicas y estrategias de alto impacto para desarrollar las destrezas exactas que tu equipo requiere: liderazgo, ventas, motivación, trabajo en equipo, sentido de pertenencia y cultura organizacional.",
     publico:
       "Organizaciones completas, equipos en proceso de cambio y programas de desarrollo interno.",
     beneficios: [
-      "Líderes que movilizan en vez de supervisar",
-      "Equipos con sentido de pertenencia real",
-      "Conflictos que se gestionan, no se acumulan",
-      "Motivación sostenida en el tiempo",
+      "Soluciones a lo que hoy frena a tu equipo: abordamos desde la raíz tus retos reales.",
+      "Mayor conexión y compromiso: tu equipo se identifica con ejemplos de su propio entorno laboral.",
+      "Liderazgo y pertenencia activos: fortalecemos la motivación y la cultura que sostiene los resultados.",
+      "Aplicación inmediata en el puesto: herramientas prácticas listas para ejecutarse desde el primer día.",
     ],
-    contenidos: [
-      "Liderazgo: del cargo a la influencia",
-      "Motivación al logro y foco en resultados",
-      "Sentido de pertenencia y cultura de equipo",
-      "Gestión de conflictos: detectar, abordar y cerrar",
-      "Comunicación como herramienta transversal",
-    ],
-    resultados: [
-      "Mejor clima organizacional",
-      "Menor rotación del personal",
-      "Equipos que sostienen el desempeño sin supervisión constante",
-    ],
-    borrador: true,
   },
 ];
 
-export const getTema = (slug: string) =>
-  temas.find((t) => t.slug === slug);
+export const getTema = (slug: string) => temas.find((tema) => tema.slug === slug);
+
+export const atencionAlCliente = {
+  nombre: "Atención al Cliente & Call Center",
+  presencial: "atencion-al-cliente",
+  telefonica: "atencion-al-cliente-call-center",
+};
+
+export const temasDestacados = temas
+  .filter((tema) => tema.slug !== atencionAlCliente.telefonica)
+  .map((tema) => {
+    if (tema.slug === atencionAlCliente.presencial) {
+      return {
+        ...tema,
+        nombre: atencionAlCliente.nombre,
+        texto: "Protocolo verbal, tono, manejo de objeciones y resolución efectiva tanto presencial como telefónica.",
+      };
+    }
+    if (tema.slug === "habilidades-blandas") {
+      return {
+        ...tema,
+        eje: "A la medida",
+        texto: "Diseñamos programas desde cero según los retos de tu empresa: oratoria en ventas, trabajo en equipo, motivación al logro, sentido de pertenencia y liderazgo.",
+      };
+    }
+    return tema;
+  });
 
 /* ─────────────────────────  2.3 · Conferencias  ──────────────────────── */
 
-/**
- * TODO: el documento de Mariangi indica 10 conferencias.
- * Estas 6 son las que aparecen nombradas en el Word y el Visual CV.
- * Faltan 4 títulos por confirmar.
- */
 export const conferencias = [
   {
-    titulo: "El Líder de Tu Vida",
-    linea: "Liderazgo",
-    texto: "Liderazgo y empoderamiento femenino.",
+    titulo: "Celébrate",
+    linea: "Autorreconocimiento y amor propio",
+    texto: "Una experiencia emotiva y movilizadora diseñada para reconectar con el valor personal, fortalecer la autoestima y celebrar cada etapa de crecimiento.",
   },
   {
-    titulo: "Celébrate",
-    linea: "Desarrollo personal",
-    texto: "Autorreconocimiento y amor propio.",
+    titulo: "El Líder de Tu Vida",
+    linea: "Liderazgo y empoderamiento femenino",
+    texto: "Herramientas prácticas de autoliderazgo, toma de decisiones y proyección personal para asumir el protagonismo en el ámbito profesional y de vida.",
   },
   {
     titulo: "Humanos de Alto Valor",
-    linea: "Desarrollo personal",
-    texto: "",
-  },
-  {
-    titulo: "Mujeres que Inspiran",
-    linea: "Liderazgo",
-    texto: "",
-  },
-  {
-    titulo: "Ética y Valores",
-    linea: "Valores",
-    texto: "",
-  },
-  {
-    titulo: "Conferencia para Madres",
-    linea: "Familia",
-    texto: "",
-  },
-];
-
-/**
- * Programas corporativos. Los tres diseñados para COLVEN pertenecen
- * al eje de Habilidades Blandas (así lo indica el documento).
- */
-export const programasCorporativos = [
-  {
-    titulo: "Manejo de Conflictos y Comunicación Asertiva",
-    eje: "Habilidades Blandas",
-    objetivo:
-      "Dotar al equipo de herramientas para resolver desacuerdos sin desgaste y comunicar con claridad bajo presión.",
-  },
-  {
-    titulo: "Planificación Estratégica y Gestión del Tiempo",
-    eje: "Habilidades Blandas",
-    objetivo:
-      "Ordenar prioridades, definir foco y sostener la ejecución en el día a día del equipo.",
-  },
-  {
-    titulo: "Liderazgo y Motivación al Logro",
-    eje: "Habilidades Blandas",
-    objetivo:
-      "Formar líderes capaces de movilizar a su gente hacia resultados concretos.",
+    linea: "Ética, valores y propósito",
+    texto: "Una reflexión profunda sobre integridad, criterio y excelencia humana para elevar la cultura y las relaciones dentro de cualquier organización o comunidad.",
   },
 ];
 
 export const metodologia = {
-  titulo: "Locución + Coaching + PNL",
-  texto:
-    "Fusiono técnicas de locución profesional con herramientas de Coaching y Programación Neurolingüística. No es solo aprender a hablar en público: es construir un mensaje que la otra persona pueda recibir y recordar.",
+  titulo: "Cómo trabajamos",
   pasos: [
     {
       n: "01",
       titulo: "Diagnóstico",
-      texto: "Identificamos el punto de partida real de cada participante.",
+      texto: "Evaluamos el punto de partida real (Punto A) para identificar oportunidades de mejora.",
     },
     {
       n: "02",
-      titulo: "Técnica",
-      texto: "Respiración, dicción, proyección y dominio de escenario.",
+      titulo: "Objetivos",
+      texto: "Definimos metas claras y medibles (Punto B) alineadas con tu propósito o el de tu empresa.",
     },
     {
       n: "03",
-      titulo: "Mensaje",
-      texto: "Estructura, narrativa y adaptación al público objetivo.",
+      titulo: "Herramientas",
+      texto: "Aplicamos técnicas estratégicas adaptadas a la formación elegida y al diagnóstico previo.",
     },
     {
       n: "04",
       titulo: "Práctica",
-      texto: "Ejercicio en vivo con retroalimentación directa.",
+      texto: "Entrenamiento constante en vivo bajo una metodología 100% teórico-práctica.",
     },
   ],
 };
 
 export const pruebaFormacion = [
-  { valor: "+200", label: "Profesionales capacitados en oratoria estratégica" },
+  { valor: metricas.formacion, label: "Profesionales capacitados" },
   { valor: "2021", label: "Speaker desde" },
   { valor: "2022", label: "Mentorías con Academia USICA desde" },
 ];
@@ -778,9 +626,9 @@ export const pruebaFormacion = [
 /* ───────────────────────  Trayectoria (Visual CV)  ───────────────────── */
 
 export const perfilProfesional = [
-  "Comunicadora apasionada con 13 años de trayectoria.",
+  "Comunicadora con 13 años de trayectoria proyectando marcas en radio y diversos escenarios y formando líderes a través de la oratoria y el coaching comunicacional.",
   "Creo firmemente en el poder de la comunicación y en la capacidad de un mensaje que, entregado con criterio y convicción, puede transformar cualquier circunstancia en una experiencia memorable.",
-  "Fusiono técnicas de locución con herramientas de Coaching y Programación Neurolingüística (PNL) para desarrollar mensajes de alto impacto tanto en el ámbito corporativo como en cada proyecto de Televisión, Radio y Marca.",
+  "Fusiono técnicas de locución con herramientas de Coaching y Programación Neurolingüística (PNL) para desarrollar mensajes de alto impacto tanto en el ámbito corporativo como en proyectos de radio y de marca.",
 ];
 
 export const radio = {
@@ -789,16 +637,16 @@ export const radio = {
     "He dominado diversos formatos y estilos de programación, desarrollando campañas publicitarias con identidad sonora: comerciales en vivo, cuñas pregrabadas y sweepers que potencian el posicionamiento de marca.",
   emisoras: [
     { nombre: "Marquesa", dial: "101.7 FM", periodo: "2013 – 2015" },
-    { nombre: "Hits", dial: "97.7 FM", periodo: "2015 – 2018" },
+    { nombre: "Hits", dial: "97.7 FM", periodo: "2015 – 2018", logo: "/images/marcas/hits-barinas.webp" },
     { nombre: "Circuito Líder Barinas", dial: "107.9 FM", periodo: "2016" },
-    { nombre: "Mágica", dial: "90.9 FM", periodo: "2021 – 2026" },
+    { nombre: "Mágica", dial: "90.9 FM", periodo: "2021 – 2026", logo: "/images/marcas/magica.webp" },
   ],
 };
 
 export const imagenDeMarca = {
-  titulo: "Imagen de marca",
+  titulo: "Imagen de marca y estrategia audiovisual",
   texto:
-    "Como estratega audiovisual de contenido para empresas nacionales en sectores médicos, gastronómicos, industriales, automotrices y educativos. Adapto mensajes clave para maximizar la conexión con el consumidor, logrando alto impacto e interacción en cada campaña.",
+    "Embajadora e imagen oficial para campañas de alto impacto en medios tradicionales, exteriores (vallas y pantallas LED) y plataformas digitales, conectando marcas con audiencias reales.",
   claim: "Versatilidad · Credibilidad · Impacto",
   sectores: [
     "Médico",
@@ -807,6 +655,11 @@ export const imagenDeMarca = {
     "Automotriz",
     "Educativo",
   ],
+};
+
+export const facilitacion = {
+  titulo: "Facilitadora y coach comunicacional",
+  texto: "Mentora y facilitadora de programas formativos en oratoria estratégica, liderazgo y habilidades blandas. Entreno a profesionales, marcas personales y equipos corporativos en sectores empresariales, institucionales y académicos.",
 };
 
 export const hosting = {
@@ -864,31 +717,31 @@ export const formacionAcademica = [
 ];
 
 export const habilidades = [
-  "Locución comercial",
-  "Animación",
-  "Improvisación",
-  "Dominio de escenarios",
-  "Entrevistas",
-  "Creación de narrativa visual",
+  "Locución comercial e identidad sonora",
+  "Conducción de eventos y dominio escénico",
+  "Narrativa visual e imagen de marca",
+  "Coaching comunicacional y PNL aplicada",
+  "Facilitación de equipos y liderazgo",
+  "Diseño de programas formativos a medida",
 ];
 
 /* ─────────────────────────────  Marcas  ──────────────────────────────── */
 
 export const marcas = [
-  "Eurobuilding Express Barinas",
-  "FIAT",
-  "Domosa Maquinarias",
-  "XTC",
-  "Universe of Science & Innovation",
-  "Super Oil Center",
-  "La Orquídea",
-  "Mágica 90.9 FM",
-  "Fedecámaras",
-  "TCT Racing Technologies",
-  "Farmacia Santa Rosa",
-  "Bristol Restaurant",
-  "Mundo Plast",
-  "MAG",
+  { nombre: "Eurobuilding Express Barinas", logo: "eurobuilding" },
+  { nombre: "FIAT", logo: "fiat" },
+  { nombre: "Domosa Maquinarias", logo: "domosa" },
+  { nombre: "XTC", logo: "xtc" },
+  { nombre: "Universe of Science & Innovation", logo: "usi" },
+  { nombre: "Super Oil Center", logo: "super-oil" },
+  { nombre: "La Orquídea", logo: "la-orquidea" },
+  { nombre: "Mágica 90.9 FM", logo: "magica" },
+  { nombre: "Fedecámaras", logo: "fedecamaras" },
+  { nombre: "TCT Racing Technologies", logo: "tct" },
+  { nombre: "Farmacia Santa Rosa", logo: "farmacia-santa-rosa" },
+  { nombre: "Bristol Restaurant", logo: "bristol" },
+  { nombre: "Mundo Plast", logo: "mundo-plast" },
+  { nombre: "MAG", logo: "mag" },
 ];
 
 /* ────────────────────────────  Newsletter  ───────────────────────────── */
@@ -908,7 +761,7 @@ export const newsletter = {
 export const contactoIntro = {
   titulo: "¿Listos para conectar?",
   texto:
-    "Cuéntame qué necesitas y te respondo con una propuesta concreta. Trabajo en toda Venezuela, presencial y remoto.",
+    "Cuéntame qué necesitas y te respondo con una propuesta concreta. Alcance global: disponible para proyectos presenciales a nivel internacional y formaciones online.",
 };
 
 /**

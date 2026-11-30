@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import PageHero from "../components/PageHero";
 import Section, { Eyebrow, Lead, SectionTitle } from "../components/Section";
 import CtaBanner from "../components/CtaBanner";
@@ -7,19 +8,20 @@ import Marquee from "../components/Marquee";
 import SoundWave from "../components/SoundWave";
 import { CheckIcon } from "../components/Icons";
 import {
+  facilitacion,
   formacionAcademica,
   fotos,
   habilidades,
   hosting,
+  imagenDeMarca,
   perfilProfesional,
   radio,
-  site,
 } from "../lib/content";
 
 export const metadata: Metadata = {
   title: "Sobre mí",
   description:
-    "13 años de trayectoria como locutora, presentadora e imagen de marcas. Radio, conducción de eventos, formación académica y certificaciones.",
+    "13 años de trayectoria en locución, conducción de eventos y estrategia audiovisual. Facilitadora y coach de oratoria para profesionales y equipos.",
   alternates: { canonical: "/sobre-mi" },
 };
 
@@ -30,7 +32,7 @@ export default function SobreMiPage() {
         eyebrow="Perfil profesional"
         titulo="Mariangi"
         destacado="Saavedra"
-        texto={`Comunicadora apasionada con ${site.yearsOfExperience} años de trayectoria en radio, televisión, eventos y formación.`}
+        texto={perfilProfesional[0]}
         foto={fotos.retrato}
       />
 
@@ -43,7 +45,7 @@ export default function SobreMiPage() {
             <SectionTitle>Profesional de la voz</SectionTitle>
           </div>
           <div className="space-y-5 text-center text-ink-3 lg:text-left">
-            {perfilProfesional.map((p) => (
+            {perfilProfesional.slice(1).map((p) => (
               <p key={p.slice(0, 40)} className="mx-auto max-w-[65ch] lg:mx-0">
                 {p}
               </p>
@@ -67,6 +69,16 @@ export default function SobreMiPage() {
               className="rounded-2xl border border-line bg-white p-7"
             >
               <p className="eyebrow text-brand-deep">{e.periodo}</p>
+              {e.logo && (
+                <Image
+                  src={e.logo}
+                  alt=""
+                  width={108}
+                  height={50}
+                  sizes="108px"
+                  className="mt-4 h-12 w-[108px] object-contain object-left"
+                />
+              )}
               <h3 className="display mt-4 text-2xl text-ink">{e.nombre}</h3>
               <p className="mt-1 text-sm font-semibold text-ink-3">{e.dial}</p>
             </li>
@@ -102,6 +114,17 @@ export default function SobreMiPage() {
             </div>
           ))}
         </Scroller>
+      </Section>
+
+      <Section>
+        <div className="grid gap-6 lg:grid-cols-2">
+          {[imagenDeMarca, facilitacion].map(({ titulo, texto }) => (
+            <article key={titulo} className="rounded-3xl border border-line bg-white p-7 md:p-10">
+              <h2 className="display text-3xl md:text-4xl">{titulo}</h2>
+              <Lead>{texto}</Lead>
+            </article>
+          ))}
+        </div>
       </Section>
 
       {/* Formación y habilidades */}

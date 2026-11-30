@@ -1,10 +1,6 @@
-import { marcas } from "@/app/lib/content";
+import Image from "next/image";
+import { marcas, metricas } from "@/app/lib/content";
 
-/**
- * Cinta de marcas en scroll continuo.
- * Los logos reales aún no están disponibles, así que se muestran los nombres
- * en tipografía de marca. Al recibir los SVG, sustituir el <li> por el logo.
- */
 export default function Marquee() {
   // Duplicamos la lista: la animación recorre -50% y el bucle queda continuo.
   const items = [...marcas, ...marcas];
@@ -12,20 +8,27 @@ export default function Marquee() {
   return (
     <div className="border-y border-line bg-white py-7">
       <p className="eyebrow mb-6 px-5 text-center text-ink-3 md:px-10">
-        Marcas con las que he creado campañas exitosas
+        {metricas.marcas} marcas impulsadas
       </p>
       <div className="mask-fade-x overflow-hidden">
         <ul
-          className="flex w-max animate-marquee items-center gap-12"
+          className="flex w-max animate-marquee items-center"
           aria-label="Marcas con las que ha trabajado Mariangi Saavedra"
         >
           {items.map((marca, i) => (
             <li
-              key={`${marca}-${i}`}
+              key={`${marca.logo}-${i}`}
               aria-hidden={i >= marcas.length}
-              className="display shrink-0 text-lg whitespace-nowrap text-ink-3/70 md:text-xl"
+              className="shrink-0 px-5 md:px-7"
             >
-              {marca}
+              <Image
+                src={`/images/marcas/${marca.logo}.webp`}
+                alt={marca.nombre}
+                width={132}
+                height={52}
+                sizes="132px"
+                className="h-12 w-28 object-contain grayscale md:w-32"
+              />
             </li>
           ))}
         </ul>

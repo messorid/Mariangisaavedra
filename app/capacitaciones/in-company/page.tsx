@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import PageHero from "../../components/PageHero";
 import CapTabs from "../../components/CapTabs";
 import Section, { Eyebrow, Lead, SectionTitle } from "../../components/Section";
@@ -8,9 +9,9 @@ import CtaBanner from "../../components/CtaBanner";
 import { ArrowIcon, CheckIcon } from "../../components/Icons";
 import {
   formatosGrupales,
-  programasCorporativos,
-  temas,
-  vip,
+  fotosPortafolio,
+  procesoEmpresas,
+  temasDestacados,
   waLink,
 } from "../../lib/content";
 
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
  * Todo lo que se dicta en grupo: empresas, grupos reducidos y talleres
  * abiertos. Lo uno a uno está en /capacitaciones/personalizadas.
  *
- * Orden: elegir formato → elegir tema → cómo trabajamos → experiencia.
+ * El visitante puede elegir formato y programa antes de solicitar una propuesta.
  */
 export default function InCompanyPage() {
   const empresas = formatosGrupales[0];
@@ -114,14 +115,10 @@ export default function InCompanyPage() {
         <div className="max-w-3xl text-center md:text-left">
           <Eyebrow>Paso 2</Eyebrow>
           <SectionTitle>Elige el tema</SectionTitle>
-          <Lead>
-            Cada tema tiene su ficha con objetivo, contenidos y resultados
-            esperados. Toca el que te interese.
-          </Lead>
         </div>
 
-        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {temas.map((t) => (
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2">
+          {temasDestacados.map((t) => (
             <li key={t.slug}>
               <Link
                 href={`/capacitaciones/in-company/${t.slug}`}
@@ -141,6 +138,23 @@ export default function InCompanyPage() {
         </ul>
       </Section>
 
+      <Section>
+        <figure className="grid items-center gap-6 md:grid-cols-[1.2fr_1fr] md:gap-12">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-3xl">
+            <Image
+              src={fotosPortafolio.equipos.src}
+              alt={fotosPortafolio.equipos.alt}
+              fill
+              sizes="(max-width: 768px) 100vw, 52vw"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="display text-3xl text-ink md:text-4xl">
+            Formación en equipo
+          </figcaption>
+        </figure>
+      </Section>
+
       {/* Cómo trabajamos con empresas */}
       <Section>
         <div className="max-w-3xl text-center md:text-left">
@@ -149,7 +163,7 @@ export default function InCompanyPage() {
         </div>
 
         <ol className="mt-12 grid gap-6 md:grid-cols-3">
-          {vip.proceso.map((paso) => (
+          {procesoEmpresas.map((paso) => (
             <li
               key={paso.n}
               className="rounded-2xl border border-line bg-white p-7 text-center md:text-left"
@@ -164,46 +178,22 @@ export default function InCompanyPage() {
         </ol>
       </Section>
 
-      {/* Experiencia corporativa */}
-      <Section tone="ink">
-        <div className="max-w-3xl text-center md:text-left">
-          <p className="eyebrow text-brand-soft">Experiencia</p>
-          <h2 className="display mt-3 text-4xl md:text-5xl">
-            Programas corporativos diseñados
-          </h2>
-        </div>
-
-        <Scroller label="Programas corporativos" cols="md:grid-cols-3" className="mt-12">
-          {programasCorporativos.map((p) => (
-            <article
-              key={p.titulo}
-              className="rounded-2xl bg-white/5 p-8 ring-1 ring-white/10"
-            >
-              <p className="eyebrow text-brand-soft">{p.eje}</p>
-              <h3 className="display mt-4 text-2xl text-white">{p.titulo}</h3>
-              <p className="mt-4 text-sm text-white/75">{p.objetivo}</p>
-            </article>
-          ))}
-        </Scroller>
-
-        <p className="mt-12 text-center text-white/75 md:text-left">
-          ¿Prefieres trabajar a solas conmigo?{" "}
-          <Link
-            href="/capacitaciones/personalizadas"
-            className="cursor-pointer font-semibold text-brand-soft underline underline-offset-4 transition-colors duration-200 hover:text-white"
-          >
-            Mira la capacitación personalizada
-          </Link>
-          .
-        </p>
-      </Section>
-
       <CtaBanner
         titulo="Capacitemos a tu equipo"
         texto="Cuéntame el reto que tiene tu gente al comunicar y te propongo el programa."
         mensaje={empresas.mensaje}
         cta="Solicitar propuesta"
       />
+
+      <div className="mx-auto max-w-7xl px-5 py-10 text-center text-ink-3 md:px-10 md:text-left">
+        ¿Prefieres trabajar a solas conmigo?{" "}
+        <Link
+          href="/capacitaciones/personalizadas"
+          className="font-semibold text-brand-deep underline underline-offset-4 hover:text-ink"
+        >
+          Mira la capacitación personalizada
+        </Link>.
+      </div>
     </>
   );
 }

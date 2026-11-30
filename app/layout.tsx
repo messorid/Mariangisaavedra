@@ -4,7 +4,8 @@ import "./globals.css";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Newsletter from "./components/Newsletter";
-import { site } from "./lib/content";
+import { WhatsAppIcon } from "./components/Icons";
+import { site, waLink } from "./lib/content";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description:
-    "Publicidad para marcas y capacitaciones en oratoria en Venezuela: personalizadas, In Company y conferencias. Host, locutora e imagen de marcas con 13 años de trayectoria.",
+    `Publicidad para marcas, formación en oratoria y conferencias en ${site.activeCountries.join(", ")}. Proyectos internacionales y formación online.`,
   keywords: [
     "Mariangi Saavedra",
     "host de eventos Venezuela",
@@ -42,6 +43,7 @@ export const metadata: Metadata = {
     "conferencista Venezuela",
     "maestra de ceremonias",
     "capacitación empresarial oratoria",
+    ...site.activeCountries,
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -50,7 +52,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
     description:
-      "Publicidad para tu marca · Capacitaciones en oratoria y comunicación. Venezuela.",
+      `Publicidad para tu marca y formación en comunicación en ${site.activeCountries.join(", ")} y online.`,
   },
   robots: { index: true, follow: true },
 };
@@ -72,6 +74,15 @@ export default function RootLayout({
         </main>
         <Newsletter />
         <Footer />
+        <a
+          href={waLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Escríbeme por WhatsApp"
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-brand-deep text-white shadow-lg ring-1 ring-white/30 transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-deep"
+        >
+          <WhatsAppIcon className="h-6 w-6" />
+        </a>
       </body>
     </html>
   );

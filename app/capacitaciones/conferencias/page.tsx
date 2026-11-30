@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import PageHero from "../../components/PageHero";
 import CapTabs from "../../components/CapTabs";
 import Section, { Eyebrow, Lead, SectionTitle } from "../../components/Section";
 import CtaBanner from "../../components/CtaBanner";
 import { ArrowIcon, CheckIcon } from "../../components/Icons";
-import { conferencias, fotos, waLink } from "../../lib/content";
+import { conferencias, fotos, fotosPortafolio, waLink } from "../../lib/content";
 
 export const metadata: Metadata = {
   title: "Conferencias",
   description:
-    "Conferencias de Mariangi Saavedra para eventos corporativos, institucionales y encuentros abiertos: liderazgo, desarrollo personal, valores y familia.",
+    "Conferencias de Mariangi Saavedra para eventos corporativos, institucionales y encuentros abiertos: autorreconocimiento, liderazgo y ética.",
   alternates: { canonical: "/capacitaciones/conferencias" },
 };
 
 const mensaje =
-  "¡Hola Mariangi! Quiero invitarte como conferencista a un evento.";
+  "¡Hola Mariangi! Quiero consultar tu disponibilidad para reservar una conferencia para mi evento.";
 
-/** Las líneas temáticas en el orden en que aparecen en el contenido. */
-const lineas = [...new Set(conferencias.map((c) => c.linea))];
+const cta = "Reservar fecha para mi evento";
 
 const tiposDeEvento = [
   "Eventos corporativos y convenciones",
@@ -32,7 +32,7 @@ export default function ConferenciasPage() {
         eyebrow="Speaker desde 2021"
         titulo="Conferencias"
         destacado="para tu evento"
-        texto="Charlas que inspiran y dejan herramientas concretas, para eventos corporativos, institucionales y encuentros abiertos."
+        texto="Experiencias que inspiran y dejan herramientas concretas para eventos corporativos, institucionales y encuentros abiertos."
         foto={fotos.gala}
         acciones={
           <a
@@ -41,7 +41,7 @@ export default function ConferenciasPage() {
             rel="noopener noreferrer"
             className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-deep px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-ink-2"
           >
-            Invitarme a tu evento
+            {cta}
             <ArrowIcon className="h-[18px] w-[18px]" />
           </a>
         }
@@ -49,52 +49,52 @@ export default function ConferenciasPage() {
 
       <CapTabs actual="conferencias" />
 
-      {/* Conferencias agrupadas por línea temática */}
       <Section>
         <div className="max-w-3xl text-center md:text-left">
-          <Eyebrow>Catálogo</Eyebrow>
+          <Eyebrow>Catálogo · Las más solicitadas</Eyebrow>
           <SectionTitle>Mis conferencias</SectionTitle>
-          <Lead>Organizadas en {lineas.length} líneas temáticas.</Lead>
+          <Lead>El Top 3 de experiencias en escenario más solicitadas por empresas, instituciones y eventos.</Lead>
         </div>
 
-        <div className="mt-12 grid gap-10 md:grid-cols-2">
-          {lineas.map((linea, i) => (
-            <section key={linea} aria-labelledby={`linea-${i}`}>
-              <h3
-                id={`linea-${i}`}
-                className="eyebrow border-b-2 border-brand pb-3 text-center text-brand-deep md:text-left"
-              >
-                {linea}
-              </h3>
-              <ul>
-                {conferencias
-                  .filter((c) => c.linea === linea)
-                  .map((c) => (
-                    <li
-                      key={c.titulo}
-                      className="border-b border-line py-6 text-center md:text-left"
-                    >
-                      <p className="display text-2xl text-ink md:text-3xl">
-                        {c.titulo}
-                      </p>
-                      {/* Algunas aún no tienen descripción: se compacta
-                          en vez de dejar un hueco. */}
-                      {c.texto ? (
-                        <p className="mt-2 text-ink-3">{c.texto}</p>
-                      ) : null}
-                    </li>
-                  ))}
-              </ul>
-            </section>
-          ))}
+        <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.1fr_1fr]">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-3xl">
+            <Image
+              src={fotosPortafolio.conferencias.src}
+              alt={fotosPortafolio.conferencias.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <ul className="grid gap-4">
+            {conferencias.map((conferencia) => (
+              <li key={conferencia.titulo} className="rounded-2xl border border-line bg-white p-6">
+                <p className="eyebrow text-brand-deep">{conferencia.linea}</p>
+                <h3 className="display mt-2 text-2xl text-ink">{conferencia.titulo}</h3>
+                <p className="mt-3 text-sm text-ink-3">{conferencia.texto}</p>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        <p className="mt-8 text-ink-3">
+          ¿Buscas otra temática?{" "}
+          <a
+            href={waLink("¡Hola Mariangi! Quiero consultar el catálogo completo de conferencias o diseñar una para mi evento.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-brand-deep underline underline-offset-4 hover:text-ink"
+          >
+            Contáctame
+          </a>{" "}
+          y te envío la lista completa de conferencias impartidas o diseñamos una desde cero para ti.
+        </p>
       </Section>
 
       {/* Para qué eventos */}
       <Section tone="tint">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div className="text-center lg:text-left">
-            <Eyebrow>Dónde encajan</Eyebrow>
             <SectionTitle>Para qué eventos</SectionTitle>
           </div>
 
@@ -114,9 +114,9 @@ export default function ConferenciasPage() {
 
       <CtaBanner
         titulo="Llevemos una conferencia a tu evento"
-        texto="Cuéntame la fecha, el público y el objetivo, y te propongo la charla que mejor encaja."
+        texto="Hablemos de tu audiencia y del impacto que quieres generar. Juntos diseñaremos una experiencia en vivo que transforme la energía de tu evento y deje huella."
         mensaje={mensaje}
-        cta="Invitarme a tu evento"
+        cta={cta}
       />
     </>
   );

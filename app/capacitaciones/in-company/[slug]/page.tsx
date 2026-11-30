@@ -7,7 +7,7 @@ import CtaBanner from "../../../components/CtaBanner";
 import CapTabs from "../../../components/CapTabs";
 import Monogram from "../../../components/Monogram";
 import { ArrowIcon, CheckIcon } from "../../../components/Icons";
-import { getTema, temas, waLink } from "../../../lib/content";
+import { atencionAlCliente, getTema, temas, temasDestacados, waLink } from "../../../lib/content";
 
 export function generateStaticParams() {
   return temas.map((t) => ({ slug: t.slug }));
@@ -37,7 +37,10 @@ export default async function TemaPage({
 
   if (!tema) notFound();
 
-  const otros = temas.filter((t) => t.slug !== tema.slug);
+  const esAtencionAlCliente =
+    slug === atencionAlCliente.presencial || slug === atencionAlCliente.telefonica;
+  const temaDestacado = esAtencionAlCliente ? atencionAlCliente.presencial : slug;
+  const otros = temasDestacados.filter((t) => t.slug !== temaDestacado);
   const mensaje = `¡Hola Mariangi! Me interesa la capacitación de ${tema.nombre} para mi empresa o grupo. ¿Me cuentas formatos e inversión?`;
 
   return (
@@ -68,7 +71,7 @@ export default async function TemaPage({
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="text-white">{tema.nombre}</li>
+              <li className="text-white">{esAtencionAlCliente ? atencionAlCliente.nombre : tema.nombre}</li>
             </ol>
           </nav>
 
@@ -76,7 +79,7 @@ export default async function TemaPage({
             Tema de capacitación · {tema.eje}
           </p>
           <h1 className="display mt-4 max-w-4xl text-[clamp(2.25rem,6vw,4rem)]">
-            {tema.nombre}
+            {esAtencionAlCliente ? atencionAlCliente.nombre : tema.nombre}
           </h1>
           <p className="mx-auto mt-6 max-w-[60ch] text-white/75 md:mx-0">{tema.texto}</p>
 
@@ -96,6 +99,31 @@ export default async function TemaPage({
 
       {/* Objetivo y público */}
       <Section>
+        {esAtencionAlCliente && (
+          <nav
+            id="modalidades"
+            aria-label="Modalidades de atención al cliente"
+            className="mb-10 grid scroll-mt-36 grid-cols-2 gap-2 sm:w-fit"
+          >
+            {[
+              { slug: atencionAlCliente.presencial, label: "Atención Presencial" },
+              { slug: atencionAlCliente.telefonica, label: "Call Center y Telefónica" },
+            ].map((modalidad) => (
+              <Link
+                key={modalidad.slug}
+                href={`/capacitaciones/in-company/${modalidad.slug}#modalidades`}
+                aria-current={slug === modalidad.slug ? "page" : undefined}
+                className={`flex items-center justify-center rounded-full border px-3 py-3 text-center text-sm font-semibold transition-colors sm:px-5 ${
+                  slug === modalidad.slug
+                    ? "border-ink bg-ink text-white"
+                    : "border-line bg-white text-ink hover:border-brand"
+                }`}
+              >
+                {modalidad.label}
+              </Link>
+            ))}
+          </nav>
+        )}
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div className="text-center lg:text-left">
             <Eyebrow>Objetivo</Eyebrow>
@@ -136,51 +164,6 @@ export default async function TemaPage({
             </li>
           ))}
         </Scroller>
-      </Section>
-
-      {/* Contenidos y resultados */}
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="text-center lg:text-left">
-            <Eyebrow>Programa</Eyebrow>
-            <h2 className="display mt-3 text-3xl md:text-4xl">
-              Contenidos que trabajamos
-            </h2>
-
-            <ol className="mt-9 space-y-3">
-              {tema.contenidos.map((c, i) => (
-                <li
-                  key={c}
-                  className="flex gap-5 rounded-2xl border border-line bg-white p-5 text-left"
-                >
-                  <span aria-hidden="true" className="display text-2xl text-brand/45">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-ink">{c}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="text-center lg:text-left">
-            <Eyebrow>Para la organización</Eyebrow>
-            <h2 className="display mt-3 text-3xl md:text-4xl">
-              Resultados esperados
-            </h2>
-
-            <ul className="mt-9 space-y-3">
-              {tema.resultados.map((r) => (
-                <li
-                  key={r}
-                  className="flex items-start gap-3 rounded-2xl bg-brand-tint p-5 text-left"
-                >
-                  <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-deep" />
-                  <span className="text-ink">{r}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
       </Section>
 
       {/* Otros temas: lista compacta, sin tarjetas grandes */}
