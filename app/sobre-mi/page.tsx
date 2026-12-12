@@ -66,21 +66,18 @@ export default function SobreMiPage() {
           {radio.emisoras.map((e) => (
             <li
               key={`${e.nombre}-${e.periodo}`}
-              className="rounded-2xl border border-line bg-white p-7"
+              className="flex flex-col items-center rounded-2xl border border-line bg-white p-7 text-center"
             >
               <p className="eyebrow text-brand-deep">{e.periodo}</p>
-              {e.logo && (
-                <Image
-                  src={e.logo}
-                  alt=""
-                  width={108}
-                  height={50}
-                  sizes="108px"
-                  className="mt-4 h-12 w-[108px] object-contain object-left"
-                />
-              )}
-              <h3 className="display mt-4 text-2xl text-ink">{e.nombre}</h3>
-              <p className="mt-1 text-sm font-semibold text-ink-3">{e.dial}</p>
+              <div className="flex flex-1 flex-col items-center justify-center pt-4">
+                {e.logo && (
+                  <div className="relative mb-3 h-12 w-[108px]">
+                    <Image src={e.logo} alt="" fill sizes="108px" className="object-contain" />
+                  </div>
+                )}
+                <h3 className="display text-2xl text-ink">{e.nombre}</h3>
+                <p className="mt-1 text-sm font-semibold text-ink-3">{e.dial}</p>
+              </div>
             </li>
           ))}
         </Scroller>

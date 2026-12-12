@@ -14,6 +14,22 @@
  * Las correcciones finales de Mariangi prevalecen sobre los materiales originales.
  */
 
+import type { StaticImageData } from "next/image";
+import campanaVideo from "@/public/images/portafolio/campana-video.webp";
+import conferenciasPublico from "@/public/images/portafolio/conferencias-publico.webp";
+import eventoFiat from "@/public/images/portafolio/evento-fiat.webp";
+import eventoMundoPlast from "@/public/images/portafolio/evento-mundo-plast.webp";
+import farmaciaSantaRosa from "@/public/images/portafolio/farmacia-santa-rosa.webp";
+import formacionEquipos from "@/public/images/portafolio/formacion-equipos.webp";
+import hostEventos from "@/public/images/portafolio/host-eventos.webp";
+import hostFedecamaras from "@/public/images/portafolio/host-fedecamaras.webp";
+import locucion from "@/public/images/portafolio/locucion.webp";
+import reelFiat from "@/public/images/portafolio/reel-fiat.webp";
+import reelMarca from "@/public/images/portafolio/reel-marca.webp";
+import reelMundoPlast from "@/public/images/portafolio/reel-mundo-plast.webp";
+import servicioAlcance from "@/public/images/portafolio/servicio-alcance.webp";
+import servicioVideos from "@/public/images/portafolio/servicio-videos.webp";
+
 /* ─────────────────────────────  Identidad  ───────────────────────────── */
 
 export const site = {
@@ -187,19 +203,19 @@ export const credenciales = [
 /** URLs reales extraídas de los hipervínculos de los PDF. */
 
 export const reels = [
-  { url: "https://www.instagram.com/reel/C4dTsJ5AmHZ/", nota: "", portada: "campana-video" },
+  { url: "https://www.instagram.com/reel/C4dTsJ5AmHZ/", nota: "", portada: campanaVideo },
   {
     url: "https://www.instagram.com/reel/DO895ohEW6D/",
     nota: "Más de 16.000 visualizaciones",
-    portada: "reel-fiat",
+    portada: reelFiat,
   },
   {
     url: "https://www.instagram.com/reel/DRnI848ge1D/",
     nota: "Alcance de más de 18.000 cuentas y 37.000 reproducciones",
-    portada: "reel-marca",
+    portada: reelMarca,
   },
-  { url: "https://www.instagram.com/reel/DRumq6iEXrf/", nota: "", portada: "reel-mundo-plast" },
-  { url: "https://www.instagram.com/reel/DZFkOEiRZCV/", nota: "Farmacia Santa Rosa", portada: "farmacia-santa-rosa" },
+  { url: "https://www.instagram.com/reel/DRumq6iEXrf/", nota: "", portada: reelMundoPlast },
+  { url: "https://www.instagram.com/reel/DZFkOEiRZCV/", nota: "Farmacia Santa Rosa", portada: farmaciaSantaRosa },
 ];
 
 /* ──────────────────────────  Planes (Media Kit)  ─────────────────────── */
@@ -207,15 +223,19 @@ export const reels = [
 export const planes = [
   {
     nombre: "Plan Focus",
-    incluye: ["1 Reel comercial", "Difusión en Historias"],
+    incluye: ["1 Reel comercial"],
     texto: "Ideal para impacto inmediato y presencia de marca.",
+    idealPara:
+      "Pieza única de alto impacto, perfecta para anunciar lanzamientos, promociones puntuales o impulsar tu marca en múltiples plataformas.",
     destacado: false,
   },
   {
     nombre: "Plan Evolución",
-    incluye: ["2 Reels", "1 Carrete de fotos profesionales"],
+    incluye: ["2 Reels", "Difusión en Historias"],
     texto:
       "Diseñado para marcas que buscan estética y narrativa visual recurrente.",
+    idealPara:
+      "Reforzar tu presencia publicitaria con mayor frecuencia, sosteniendo la atención de tu audiencia con contenido estratégico.",
     destacado: false,
   },
   {
@@ -228,33 +248,35 @@ export const planes = [
     ],
     texto:
       "Posicionamiento total y exclusividad como embajadora de la marca.",
+    idealPara:
+      "Desplegar una campaña integral en secuencia audiovisual con exclusividad sectorial garantizada para tu marca.",
     destacado: true,
-    aviso:
-      "Este plan garantiza la exclusividad sectorial: durante la vigencia del contrato, Mariangi Saavedra no realizará alianzas ni publicidad con marcas de competencia directa. Esto asegura un vínculo de imagen único, coherente y de alta fidelidad para su marca.",
   },
 ];
 
-const fotoPortafolio = (archivo: string, alt: string) => ({
-  src: `/images/portafolio/${archivo}.webp`,
+const fotoPortafolio = (src: StaticImageData, alt: string, pos = "center") => ({
+  src,
   alt,
+  pos,
 });
 
 export const fotosPortafolio = {
-  galaFedecamaras: fotoPortafolio("host-fedecamaras", "Mariangi con los asistentes a la cena de gala de Fedecámaras Barinas"),
-  fiat: fotoPortafolio("evento-fiat", "Mariangi en un evento de FIAT"),
-  mundoPlast: fotoPortafolio("evento-mundo-plast", "Mariangi en un evento de Mundo Plast"),
-  microfono: fotoPortafolio("locucion", "Mariangi hablando con un micrófono"),
-  farmacia: fotoPortafolio("farmacia-santa-rosa", "Pieza de la campaña de Farmacia Santa Rosa"),
-  campanaAudiovisual: fotoPortafolio("campana-video", "Mariangi en una campaña audiovisual para una marca"),
-  conferencias: fotoPortafolio("conferencias-publico", "Mariangi junto a participantes de una actividad formativa"),
-  equipos: fotoPortafolio("formacion-equipos", "Grupo de participantes del portafolio de formación de Mariangi"),
+  hostEventos: fotoPortafolio(hostEventos, "Mariangi con un micrófono en el podio de MAG"),
+  galaFedecamaras: fotoPortafolio(hostFedecamaras, "Mariangi con los asistentes a la cena de gala de Fedecámaras Barinas", "50% 67%"),
+  fiat: fotoPortafolio(eventoFiat, "Mariangi en un evento de FIAT", "50% 48%"),
+  mundoPlast: fotoPortafolio(eventoMundoPlast, "Mariangi en un evento de Mundo Plast", "50% 38%"),
+  microfono: fotoPortafolio(locucion, "Mariangi frente al micrófono durante una transmisión"),
+  campanaAudiovisual: fotoPortafolio(servicioVideos, "Mariangi en el set de una campaña", "50% 28%"),
+  alcance: fotoPortafolio(servicioAlcance, "Mariangi junto a una pantalla publicitaria", "50% 36%"),
+  conferencias: fotoPortafolio(conferenciasPublico, "Mariangi junto a participantes de una actividad formativa"),
+  equipos: fotoPortafolio(formacionEquipos, "Grupo de participantes del portafolio de formación de Mariangi"),
 };
 
 export const serviciosPublicidad = [
   {
     titulo: "Host de eventos",
     texto: "Conducción profesional para eventos corporativos y especiales.",
-    foto: fotosPortafolio.galaFedecamaras,
+    foto: fotosPortafolio.hostEventos,
     mensaje:
       "¡Hola Mariangi! Quiero consultar tu disponibilidad como host para un evento.",
   },
@@ -273,7 +295,7 @@ export const serviciosPublicidad = [
   {
     titulo: "Alcance 360",
     texto: "Gestión publicitaria de alto impacto en medios tradicionales y exteriores: radio FM, vallas y pantallas LED.",
-    foto: fotosPortafolio.farmacia,
+    foto: fotosPortafolio.alcance,
     mensaje: "¡Hola Mariangi! Me interesa el servicio Alcance 360.",
   },
 ];
@@ -636,9 +658,9 @@ export const radio = {
   texto:
     "He dominado diversos formatos y estilos de programación, desarrollando campañas publicitarias con identidad sonora: comerciales en vivo, cuñas pregrabadas y sweepers que potencian el posicionamiento de marca.",
   emisoras: [
-    { nombre: "Marquesa", dial: "101.7 FM", periodo: "2013 – 2015" },
+    { nombre: "Marquesa", dial: "101.7 FM", periodo: "2013 – 2015", logo: "/images/marcas/marquesa-1017.webp" },
     { nombre: "Hits", dial: "97.7 FM", periodo: "2015 – 2018", logo: "/images/marcas/hits-barinas.webp" },
-    { nombre: "Circuito Líder Barinas", dial: "107.9 FM", periodo: "2016" },
+    { nombre: "Circuito Líder Barinas", dial: "107.9 FM", periodo: "2016", logo: "/images/marcas/circuito-lider.webp" },
     { nombre: "Mágica", dial: "90.9 FM", periodo: "2021 – 2026", logo: "/images/marcas/magica.webp" },
   ],
 };

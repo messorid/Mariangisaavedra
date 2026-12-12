@@ -70,29 +70,22 @@ export default function PublicidadPage() {
           </Lead>
         </div>
 
-        <Scroller label="Planes de publicidad" cols="lg:grid-cols-3" itemWidth="[&>*]:basis-[86%] sm:[&>*]:basis-[60%] md:[&>*]:basis-[46%] lg:[&>*]:basis-auto" className="mt-14">
+        <Scroller
+          label="Planes de publicidad"
+          cols="md:grid-cols-3 md:gap-y-0"
+          itemWidth="[&>*]:basis-[86%] sm:[&>*]:basis-[60%] md:[&>*]:basis-auto"
+          className="mt-14"
+        >
           {planes.map((plan) => (
             <article
               key={plan.nombre}
-              className={`flex flex-col rounded-3xl p-8 md:p-9 ${
+              className={`flex flex-col rounded-3xl border p-6 md:row-span-5 md:grid md:grid-rows-subgrid md:gap-y-0 md:p-5 lg:p-8 ${
                 plan.destacado
-                  ? "bg-ink text-white ring-2 ring-brand"
-                  : "border border-line bg-white text-ink"
+                  ? "border-ink bg-ink text-white ring-2 ring-brand"
+                  : "border-line bg-white text-ink"
               }`}
             >
-              {plan.destacado ? (
-                <p className="eyebrow text-brand-soft">Recomendado</p>
-              ) : (
-                <p className="eyebrow text-ink-3">Plan</p>
-              )}
-
-              <h3
-                className={`display mt-3 text-3xl ${
-                  plan.destacado ? "text-white" : "text-ink"
-                }`}
-              >
-                {plan.nombre}
-              </h3>
+              <h3 className="display text-3xl md:text-2xl lg:text-3xl">{plan.nombre}</h3>
 
               <p
                 className={`mt-4 text-sm ${
@@ -117,14 +110,14 @@ export default function PublicidadPage() {
                 ))}
               </ul>
 
-              {plan.aviso ? (
-                <div className="mt-6 rounded-xl bg-white/10 p-4">
-                  <p className="eyebrow text-brand-soft">Exclusividad sectorial</p>
-                  <p className="mt-2 text-xs leading-relaxed text-white/75">
-                    {plan.aviso}
-                  </p>
-                </div>
-              ) : null}
+              <div className={`mt-6 border-t pt-5 ${plan.destacado ? "border-white/20" : "border-line"}`}>
+                <p className={`eyebrow ${plan.destacado ? "text-brand-soft" : "text-brand-deep"}`}>
+                  Ideal para
+                </p>
+                <p className={`mt-2 text-sm leading-relaxed ${plan.destacado ? "text-white/75" : "text-ink-3"}`}>
+                  {plan.idealPara}
+                </p>
+              </div>
 
               <div className="mt-auto pt-8">
                 <a
@@ -133,14 +126,14 @@ export default function PublicidadPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors duration-200 ${
+                  className={`flex cursor-pointer items-center justify-center gap-2 rounded-full px-3 py-3.5 text-center text-sm font-semibold transition-colors duration-200 ${
                     plan.destacado
                       ? "bg-brand-deep text-white hover:bg-ink-2"
                       : "bg-ink text-white hover:bg-brand-deep"
                   }`}
                 >
                   Cotizar este plan
-                  <ArrowIcon className="h-[18px] w-[18px]" />
+                  <ArrowIcon className="h-[18px] w-[18px] shrink-0" />
                 </a>
               </div>
             </article>
@@ -171,7 +164,8 @@ export default function PublicidadPage() {
                     alt={s.foto.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-top"
+                    style={{ objectPosition: s.foto.pos }}
+                    className="object-cover"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
@@ -210,7 +204,7 @@ export default function PublicidadPage() {
               >
                 <div className="relative aspect-[9/16] w-full bg-brand-tint">
                   <Image
-                    src={`/images/portafolio/${reel.portada}.webp`}
+                    src={reel.portada}
                     alt=""
                     fill
                     sizes="(max-width: 640px) 68vw, (max-width: 1280px) 33vw, 20vw"
@@ -283,7 +277,14 @@ export default function PublicidadPage() {
             <li key={nombre}>
               <figure>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                  <Image src={foto.src} alt={foto.alt} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover object-top" />
+                  <Image
+                    src={foto.src}
+                    alt={foto.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                    style={{ objectPosition: foto.pos }}
+                    className="object-cover"
+                  />
                 </div>
                 <figcaption className="mt-3 text-sm font-semibold text-ink">{nombre}</figcaption>
               </figure>
