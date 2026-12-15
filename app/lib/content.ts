@@ -23,7 +23,6 @@ import farmaciaSantaRosa from "@/public/images/portafolio/farmacia-santa-rosa.we
 import formacionEquipos from "@/public/images/portafolio/formacion-equipos.webp";
 import hostEventos from "@/public/images/portafolio/host-eventos.webp";
 import hostFedecamaras from "@/public/images/portafolio/host-fedecamaras.webp";
-import locucion from "@/public/images/portafolio/locucion.webp";
 import reelFiat from "@/public/images/portafolio/reel-fiat.webp";
 import reelMarca from "@/public/images/portafolio/reel-marca.webp";
 import reelMundoPlast from "@/public/images/portafolio/reel-mundo-plast.webp";
@@ -265,9 +264,8 @@ export const fotosPortafolio = {
   galaFedecamaras: fotoPortafolio(hostFedecamaras, "Mariangi con los asistentes a la cena de gala de Fedecámaras Barinas", "50% 67%"),
   fiat: fotoPortafolio(eventoFiat, "Mariangi en un evento de FIAT", "50% 48%"),
   mundoPlast: fotoPortafolio(eventoMundoPlast, "Mariangi en un evento de Mundo Plast", "50% 38%"),
-  microfono: fotoPortafolio(locucion, "Mariangi frente al micrófono durante una transmisión"),
   campanaAudiovisual: fotoPortafolio(servicioVideos, "Mariangi en el set de una campaña", "50% 28%"),
-  alcance: fotoPortafolio(servicioAlcance, "Mariangi junto a una pantalla publicitaria", "50% 36%"),
+  alcance: fotoPortafolio(servicioAlcance, "Diseño de la valla publicitaria de Farmacia Santa Rosa"),
   conferencias: fotoPortafolio(conferenciasPublico, "Mariangi junto a participantes de una actividad formativa"),
   equipos: fotoPortafolio(formacionEquipos, "Grupo de participantes del portafolio de formación de Mariangi"),
 };
@@ -283,7 +281,7 @@ export const serviciosPublicidad = [
   {
     titulo: "Voice Over",
     texto: "Voz comercial para jingles, demos, cuñas, e-learning, documentales y piezas de radio, TV, redes sociales o web.",
-    foto: fotosPortafolio.microfono,
+    foto: null,
     mensaje: "¡Hola Mariangi! Necesito una cotización de Voice Over / locución.",
   },
   {
@@ -296,6 +294,7 @@ export const serviciosPublicidad = [
     titulo: "Alcance 360",
     texto: "Gestión publicitaria de alto impacto en medios tradicionales y exteriores: radio FM, vallas y pantallas LED.",
     foto: fotosPortafolio.alcance,
+    mostrarFotoCompleta: true,
     mensaje: "¡Hola Mariangi! Me interesa el servicio Alcance 360.",
   },
 ];

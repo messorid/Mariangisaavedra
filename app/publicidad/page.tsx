@@ -6,7 +6,7 @@ import Section, { Eyebrow, Lead, SectionTitle } from "../components/Section";
 import Marquee from "../components/Marquee";
 import CtaBanner from "../components/CtaBanner";
 import Scroller from "../components/Scroller";
-import { ArrowIcon, CheckIcon, InstagramIcon, PlayIcon } from "../components/Icons";
+import { ArrowIcon, CheckIcon, InstagramIcon, MicIcon, PlayIcon } from "../components/Icons";
 import {
   fotos,
   fotosPortafolio,
@@ -158,15 +158,19 @@ export default function PublicidadPage() {
                 rel="noopener noreferrer"
                 className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors duration-200 hover:border-brand hover:bg-brand-tint"
               >
-                <div className="relative aspect-[4/3] bg-brand-tint">
-                  <Image
-                    src={s.foto.src}
-                    alt={s.foto.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    style={{ objectPosition: s.foto.pos }}
-                    className="object-cover"
-                  />
+                <div className="relative grid aspect-[4/3] place-items-center bg-brand-tint">
+                  {s.foto ? (
+                    <Image
+                      src={s.foto.src}
+                      alt={s.foto.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      style={{ objectPosition: s.foto.pos }}
+                      className={s.mostrarFotoCompleta ? "object-contain" : "object-cover"}
+                    />
+                  ) : (
+                    <MicIcon aria-hidden="true" className="h-12 w-12 text-brand-deep" />
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="display text-2xl text-ink">{s.titulo}</h3>
@@ -276,7 +280,7 @@ export default function PublicidadPage() {
           {galeriaHosting.map(({ foto, nombre }) => (
             <li key={nombre}>
               <figure>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                <div className="relative aspect-square overflow-hidden rounded-2xl">
                   <Image
                     src={foto.src}
                     alt={foto.alt}
