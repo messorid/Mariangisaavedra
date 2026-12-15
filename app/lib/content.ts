@@ -15,6 +15,7 @@
  */
 
 import type { StaticImageData } from "next/image";
+import servicioAlcance from "@/public/360.jpeg";
 import campanaVideo from "@/public/images/portafolio/campana-video.webp";
 import conferenciasPublico from "@/public/images/portafolio/conferencias-publico.webp";
 import eventoFiat from "@/public/images/portafolio/evento-fiat.webp";
@@ -26,8 +27,8 @@ import hostFedecamaras from "@/public/images/portafolio/host-fedecamaras.webp";
 import reelFiat from "@/public/images/portafolio/reel-fiat.webp";
 import reelMarca from "@/public/images/portafolio/reel-marca.webp";
 import reelMundoPlast from "@/public/images/portafolio/reel-mundo-plast.webp";
-import servicioAlcance from "@/public/images/portafolio/servicio-alcance.webp";
 import servicioVideos from "@/public/images/portafolio/servicio-videos.webp";
+import voiceOverMagica from "@/public/images/portafolio/voice-over-magica.webp";
 
 /* ─────────────────────────────  Identidad  ───────────────────────────── */
 
@@ -261,11 +262,12 @@ const fotoPortafolio = (src: StaticImageData, alt: string, pos = "center") => ({
 
 export const fotosPortafolio = {
   hostEventos: fotoPortafolio(hostEventos, "Mariangi con un micrófono en el podio de MAG"),
-  galaFedecamaras: fotoPortafolio(hostFedecamaras, "Mariangi con los asistentes a la cena de gala de Fedecámaras Barinas", "50% 67%"),
-  fiat: fotoPortafolio(eventoFiat, "Mariangi en un evento de FIAT", "50% 48%"),
+  galaFedecamaras: fotoPortafolio(hostFedecamaras, "Mariangi con los asistentes a la cena de gala de Fedecámaras Barinas", "50% 82%"),
+  fiat: fotoPortafolio(eventoFiat, "Mariangi en un evento de FIAT", "50% 44%"),
   mundoPlast: fotoPortafolio(eventoMundoPlast, "Mariangi en un evento de Mundo Plast", "50% 38%"),
   campanaAudiovisual: fotoPortafolio(servicioVideos, "Mariangi en el set de una campaña", "50% 28%"),
-  alcance: fotoPortafolio(servicioAlcance, "Diseño de la valla publicitaria de Farmacia Santa Rosa"),
+  alcance: fotoPortafolio(servicioAlcance, "Mariangi mostrando productos para una campaña publicitaria", "50% 25%"),
+  voiceOver: fotoPortafolio(voiceOverMagica, "Mariangi en una imagen promocional de Mágica 90.9 FM"),
   conferencias: fotoPortafolio(conferenciasPublico, "Mariangi junto a participantes de una actividad formativa"),
   equipos: fotoPortafolio(formacionEquipos, "Grupo de participantes del portafolio de formación de Mariangi"),
 };
@@ -281,7 +283,7 @@ export const serviciosPublicidad = [
   {
     titulo: "Voice Over",
     texto: "Voz comercial para jingles, demos, cuñas, e-learning, documentales y piezas de radio, TV, redes sociales o web.",
-    foto: null,
+    foto: fotosPortafolio.voiceOver,
     mensaje: "¡Hola Mariangi! Necesito una cotización de Voice Over / locución.",
   },
   {
@@ -294,7 +296,6 @@ export const serviciosPublicidad = [
     titulo: "Alcance 360",
     texto: "Gestión publicitaria de alto impacto en medios tradicionales y exteriores: radio FM, vallas y pantallas LED.",
     foto: fotosPortafolio.alcance,
-    mostrarFotoCompleta: true,
     mensaje: "¡Hola Mariangi! Me interesa el servicio Alcance 360.",
   },
 ];
