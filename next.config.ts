@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { siteUrl } from "./app/lib/site-url";
 
 const nextConfig: NextConfig = {
   /**
@@ -8,6 +9,12 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "mariangisaavedra\\.(?:com|vercel\\.app)" }],
+        destination: `${siteUrl}/:path*`,
+        permanent: true,
+      },
       { source: "/marcas", destination: "/publicidad", permanent: true },
       { source: "/trabajos", destination: "/publicidad", permanent: true },
       { source: "/formacion", destination: "/capacitaciones", permanent: true },

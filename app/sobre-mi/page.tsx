@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import Image from "next/image";
 import PageHero from "../components/PageHero";
 import Section, { Eyebrow, Lead, SectionTitle } from "../components/Section";
@@ -18,12 +19,12 @@ import {
   radio,
 } from "../lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Sobre mí",
   description:
     "13 años de trayectoria en locución, conducción de eventos y estrategia audiovisual. Facilitadora y coach de oratoria para profesionales y equipos.",
-  alternates: { canonical: "/sobre-mi" },
-};
+  path: "/sobre-mi",
+});
 
 export default function SobreMiPage() {
   return (

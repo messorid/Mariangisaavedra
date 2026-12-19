@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import Link from "next/link";
 import PageHero from "../components/PageHero";
 import Section, { Eyebrow, SectionTitle } from "../components/Section";
@@ -14,12 +15,12 @@ import {
   vip,
 } from "../lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Capacitaciones en oratoria y comunicación",
   description:
     `Capacitaciones personalizadas uno a uno, In Company y grupales, y conferencias. ${metricas.formacion} profesionales capacitados.`,
-  alternates: { canonical: "/capacitaciones" },
-};
+  path: "/capacitaciones",
+});
 
 /**
  * Página de entrada a Capacitaciones. Solo orienta: presenta las tres

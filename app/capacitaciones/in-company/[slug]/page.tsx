@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../../lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,11 +23,11 @@ export async function generateMetadata({
 
   if (!tema) return {};
 
-  return {
+  return pageMetadata({
     title: `${tema.nombre} · Capacitación In Company`,
     description: tema.objetivo,
-    alternates: { canonical: `/capacitaciones/in-company/${tema.slug}` },
-  };
+    path: `/capacitaciones/in-company/${tema.slug}`,
+  });
 }
 
 /** Ficha de un tema de capacitación para empresas y grupos. */

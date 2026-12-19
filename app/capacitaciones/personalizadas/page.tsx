@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import PageHero from "../../components/PageHero";
 import CapTabs from "../../components/CapTabs";
 import Section, { Eyebrow, SectionTitle } from "../../components/Section";
@@ -7,12 +8,12 @@ import CtaBanner from "../../components/CtaBanner";
 import { ArrowIcon, CheckIcon } from "../../components/Icons";
 import { fotos, metricas, vip, waLink } from "../../lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Capacitación personalizada VIP · Oratoria uno a uno",
   description:
     "Oratoria personalizada con Mariangi Saavedra: tres niveles con cuatro módulos cada uno. Reserva el Nivel 1 en modalidad Express o con Acompañamiento.",
-  alternates: { canonical: "/capacitaciones/personalizadas" },
-};
+  path: "/capacitaciones/personalizadas",
+});
 
 export default function PersonalizadasPage() {
   return (

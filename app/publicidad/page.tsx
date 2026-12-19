@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import PageHero from "../components/PageHero";
@@ -19,12 +20,12 @@ import {
   waLink,
 } from "../lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Publicidad para tu marca",
   description:
     "Campañas audiovisuales, locución comercial, hosting y publicidad exterior. Explora los planes de Mariangi Saavedra y solicita una cotización por WhatsApp.",
-  alternates: { canonical: "/publicidad" },
-};
+  path: "/publicidad",
+});
 
 const galeriaHosting = [
   { foto: fotosPortafolio.galaFedecamaras, nombre: "Cena de gala · Fedecámaras Barinas" },

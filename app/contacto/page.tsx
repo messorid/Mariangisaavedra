@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import Section, { Eyebrow, SectionTitle } from "../components/Section";
 import Monogram from "../components/Monogram";
 import ContactForm from "./ContactForm";
@@ -12,12 +13,12 @@ import {
 } from "../components/Icons";
 import { contactoIntro, motivosContacto, site, waLink } from "../lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contacto",
   description:
     `Contacta a Mariangi Saavedra para publicidad, oratoria o eventos en ${site.activeCountries.join(", ")}. Proyectos internacionales y formación online.`,
-  alternates: { canonical: "/contacto" },
-};
+  path: "/contacto",
+});
 
 export default function ContactoPage() {
   return (

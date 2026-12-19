@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import Link from "next/link";
 import Image from "next/image";
 import PageHero from "../../components/PageHero";
@@ -15,12 +16,12 @@ import {
   waLink,
 } from "../../lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Capacitaciones In Company y grupales",
   description:
     "Capacitación en oratoria y habilidades blandas para empresas (In Company), grupos reducidos de 3 personas y talleres abiertos. Programas a la medida.",
-  alternates: { canonical: "/capacitaciones/in-company" },
-};
+  path: "/capacitaciones/in-company",
+});
 
 /**
  * Todo lo que se dicta en grupo: empresas, grupos reducidos y talleres

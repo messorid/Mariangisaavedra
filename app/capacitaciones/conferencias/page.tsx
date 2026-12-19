@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import Image from "next/image";
 import PageHero from "../../components/PageHero";
 import CapTabs from "../../components/CapTabs";
@@ -7,12 +8,12 @@ import CtaBanner from "../../components/CtaBanner";
 import { ArrowIcon, CheckIcon } from "../../components/Icons";
 import { conferencias, fotos, fotosPortafolio, waLink } from "../../lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Conferencias",
   description:
     "Conferencias de Mariangi Saavedra para eventos corporativos, institucionales y encuentros abiertos: autorreconocimiento, liderazgo y ética.",
-  alternates: { canonical: "/capacitaciones/conferencias" },
-};
+  path: "/capacitaciones/conferencias",
+});
 
 const mensaje =
   "¡Hola Mariangi! Quiero consultar tu disponibilidad para reservar una conferencia para mi evento.";

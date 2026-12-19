@@ -7,6 +7,8 @@ import Footer from "./components/Footer";
 import Newsletter from "./components/Newsletter";
 import { WhatsAppIcon } from "./components/Icons";
 import { site, waLink } from "./lib/content";
+import { pageMetadata } from "./lib/metadata";
+import { siteUrl } from "./lib/site-url";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -27,14 +29,19 @@ const tenor = Tenor_Sans({
   display: "swap",
 });
 
+const homeTitle = `${site.name} — Host, Locutora, Imagen de Marcas y Coach de Oratoria`;
+const homeDescription = `Publicidad para marcas, formación en oratoria y conferencias en ${site.activeCountries.join(", ")}. Proyectos internacionales y formación online.`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mariangisaavedra.com"),
+  ...pageMetadata(
+    { title: homeTitle, description: homeDescription, path: "/" },
+    `${site.name} — ${site.tagline}`,
+  ),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} — Host, Locutora, Imagen de Marcas y Coach de Oratoria`,
+    default: homeTitle,
     template: `%s · ${site.name}`,
   },
-  description:
-    `Publicidad para marcas, formación en oratoria y conferencias en ${site.activeCountries.join(", ")}. Proyectos internacionales y formación online.`,
   keywords: [
     "Mariangi Saavedra",
     "host de eventos Venezuela",
@@ -46,15 +53,6 @@ export const metadata: Metadata = {
     "capacitación empresarial oratoria",
     ...site.activeCountries,
   ],
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "es_VE",
-    siteName: site.name,
-    title: `${site.name} — ${site.tagline}`,
-    description:
-      `Publicidad para tu marca y formación en comunicación en ${site.activeCountries.join(", ")} y online.`,
-  },
   robots: { index: true, follow: true },
 };
 
