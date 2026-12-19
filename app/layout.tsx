@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat, Oswald, Tenor_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
@@ -68,6 +69,16 @@ export default function RootLayout({
       className={`${montserrat.variable} ${oswald.variable} ${tenor.variable} h-full antialiased`}
     >
       <body className="bg-paper text-ink flex min-h-full flex-col overflow-x-hidden">
+        <Script id="google-tag-manager-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());`}
+        </Script>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5S5GRKNZ"
+          strategy="afterInteractive"
+          async
+        />
         <Nav />
         <main id="contenido" className="flex-1">
           {children}
