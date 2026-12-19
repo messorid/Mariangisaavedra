@@ -10,6 +10,7 @@ import CtaBanner from "../../components/CtaBanner";
 import { ArrowIcon, CheckIcon } from "../../components/Icons";
 import {
   formatosGrupales,
+  fotos,
   fotosPortafolio,
   procesoEmpresas,
   temasDestacados,
@@ -39,6 +40,7 @@ export default function InCompanyPage() {
         titulo="In Company"
         destacado="y grupales"
         texto="Capacitaciones para tu equipo de trabajo, para grupos reducidos de tres personas o en talleres abiertos con inscripción individual."
+        foto={fotos.inCompany}
         acciones={
           <>
             <a

@@ -64,6 +64,11 @@ export const waLink = (message: string = waGreeting) =>
  * Los originales `DSC_*` quedan en public/images pero fuera de git.
  */
 export const fotos = {
+  inCompany: {
+    src: "/images/portafolio/hero-in-company.webp",
+    alt: "Mariangi impartiendo una capacitación a un equipo de trabajo",
+    pos: "90% 45%",
+  },
   retrato: {
     src: "/images/mariangi-retrato.jpg",
     alt: "Mariangi Saavedra en primer plano, con chaqueta negra, mirando a cámara",
@@ -740,6 +745,7 @@ export const formacionAcademica = [
   {
     especialidad: "Coaching Internacional",
     institucion: "ACP Coaching Madrid / UCAB",
+    logo: "acp",
   },
   {
     especialidad: "Coaching Deportivo",

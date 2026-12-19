@@ -103,7 +103,7 @@ export default function CapacitacionesPage() {
               ))}
             </ul>
 
-            <span className="mt-9 inline-flex items-center gap-2 rounded-full bg-brand-deep px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 group-hover:bg-brand-soft group-hover:text-ink">
+            <span className="cta-tarjeta mt-9 inline-flex items-center gap-2 rounded-full bg-brand-deep px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 group-hover:bg-brand-soft group-hover:text-ink">
               Ver capacitación personalizada
               <ArrowIcon className="h-[18px] w-[18px]" />
             </span>
