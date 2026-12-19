@@ -28,6 +28,10 @@ import reelFiat from "@/public/images/portafolio/reel-fiat.webp";
 import reelMarca from "@/public/images/portafolio/reel-marca.webp";
 import reelMundoPlast from "@/public/images/portafolio/reel-mundo-plast.webp";
 import servicioVideos from "@/public/images/portafolio/servicio-videos.webp";
+import temaOratoria from "@/public/images/portafolio/tema-oratoria-gerencial.webp";
+import temaAsertiva from "@/public/images/portafolio/tema-comunicacion-asertiva.webp";
+import temaAtencion from "@/public/images/portafolio/tema-atencion-cliente.webp";
+import temaHabilidades from "@/public/images/portafolio/tema-habilidades-blandas.webp";
 import voiceOverMagica from "@/public/images/portafolio/voice-over-magica.webp";
 
 /* ─────────────────────────────  Identidad  ───────────────────────────── */
@@ -479,12 +483,16 @@ type Tema = {
   objetivo: string;
   publico: string;
   beneficios: string[];
+  foto: ReturnType<typeof fotoPortafolio>;
 };
+
+const fotoAtencionAlCliente = fotoPortafolio(temaAtencion, "Participantes de una capacitación de Mariangi con sus certificados");
 
 export const temas: Tema[] = [
   {
     slug: "oratoria-gerencial",
     nombre: "Oratoria Gerencial",
+    foto: fotoPortafolio(temaOratoria, "Grupo de participantes de una formación en oratoria", "50% 55%"),
     texto: "Presencia, persuasión y autoridad comunicacional para directivos, gerentes y líderes de equipo.",
     eje: "Liderazgo",
     objetivo:
@@ -501,6 +509,7 @@ export const temas: Tema[] = [
   {
     slug: "comunicacion-asertiva",
     nombre: "Comunicación Asertiva",
+    foto: fotoPortafolio(temaAsertiva, "Mariangi impartiendo una capacitación a los participantes de ASOWEB"),
     texto: "Herramientas prácticas para decir lo necesario, en el momento justo y fortalecer el trabajo en equipo.",
     eje: "Habilidades Blandas",
     objetivo:
@@ -517,6 +526,7 @@ export const temas: Tema[] = [
   {
     slug: "atencion-al-cliente",
     nombre: "Atención al Cliente",
+    foto: fotoAtencionAlCliente,
     texto: "Trato, tono y resolución en el punto de contacto con el cliente.",
     eje: "Servicio",
     objetivo:
@@ -533,6 +543,7 @@ export const temas: Tema[] = [
   {
     slug: "atencion-al-cliente-call-center",
     nombre: "Atención al Cliente para Call Center",
+    foto: fotoAtencionAlCliente,
     texto: "Locución telefónica, manejo de guion y control de la conversación.",
     eje: "Servicio",
     objetivo:
@@ -549,6 +560,7 @@ export const temas: Tema[] = [
   {
     slug: "habilidades-blandas",
     nombre: "Habilidades Blandas y Formación Corporativa",
+    foto: fotoPortafolio(temaHabilidades, "Mariangi con un grupo de participantes en formación corporativa", "50% 50%"),
     texto:
       "Liderazgo, motivación, sentido de pertenencia y programas a la medida.",
     eje: "Habilidades Blandas",
@@ -723,6 +735,7 @@ export const formacionAcademica = [
   {
     especialidad: "Máster en PNL",
     institucion: "Instituto para el Avance con la PNL",
+    logo: "pnl",
   },
   {
     especialidad: "Coaching Internacional",
@@ -731,6 +744,7 @@ export const formacionAcademica = [
   {
     especialidad: "Coaching Deportivo",
     institucion: "ACI Academia Coaching Internacional",
+    logo: "aci",
   },
   {
     especialidad: "Locución Profesional",
@@ -764,6 +778,8 @@ export const marcas = [
   { nombre: "Bristol Restaurant", logo: "bristol" },
   { nombre: "Mundo Plast", logo: "mundo-plast" },
   { nombre: "MAG", logo: "mag" },
+  { nombre: "Fibex Telecom", logo: "fibex" },
+  { nombre: "Autorepuestos Yoyo", logo: "yoyo" },
 ];
 
 /* ────────────────────────────  Newsletter  ───────────────────────────── */

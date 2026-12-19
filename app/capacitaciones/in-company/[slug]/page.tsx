@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Section, { Eyebrow } from "../../../components/Section";
@@ -75,23 +76,38 @@ export default async function TemaPage({
             </ol>
           </nav>
 
-          <p className="eyebrow mt-8 text-brand-soft">
-            Tema de capacitación · {tema.eje}
-          </p>
-          <h1 className="display mt-4 max-w-4xl text-[clamp(2.25rem,6vw,4rem)]">
-            {esAtencionAlCliente ? atencionAlCliente.nombre : tema.nombre}
-          </h1>
-          <p className="mx-auto mt-6 max-w-[60ch] text-white/75 md:mx-0">{tema.texto}</p>
+          <div className="mt-8 grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+            <div>
+              <p className="eyebrow text-brand-soft">
+                Tema de capacitación · {tema.eje}
+              </p>
+              <h1 className="display mt-4 max-w-4xl text-[clamp(2.25rem,6vw,4rem)]">
+                {esAtencionAlCliente ? atencionAlCliente.nombre : tema.nombre}
+              </h1>
+              <p className="mx-auto mt-6 max-w-[60ch] text-white/75 md:mx-0">{tema.texto}</p>
 
-          <a
-            href={waLink(mensaje)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-9 mx-auto flex w-fit cursor-pointer items-center gap-2 rounded-full bg-brand-deep md:mx-0 px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-ink-2"
-          >
-            Consultar este tema
-            <ArrowIcon className="h-[18px] w-[18px]" />
-          </a>
+              <a
+                href={waLink(mensaje)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-9 mx-auto flex w-fit cursor-pointer items-center gap-2 rounded-full bg-brand-deep md:mx-0 px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-ink-2"
+              >
+                Consultar este tema
+                <ArrowIcon className="h-[18px] w-[18px]" />
+              </a>
+            </div>
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-ink-2">
+              <Image
+                src={tema.foto.src}
+                alt={tema.foto.alt}
+                fill
+                sizes="(max-width: 767px) 100vw, (max-width: 1279px) 45vw, 540px"
+                style={{ objectPosition: tema.foto.pos }}
+                className="object-cover"
+                preload
+              />
+            </div>
+          </div>
         </div>
       </section>
 

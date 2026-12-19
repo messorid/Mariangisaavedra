@@ -138,8 +138,19 @@ export default function SobreMiPage() {
                   className="flex flex-col gap-1 p-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                 >
                   <dt className="font-semibold text-ink">{f.especialidad}</dt>
-                  <dd className="text-sm text-ink-3 sm:text-right">
-                    {f.institucion}
+                  <dd className="flex flex-col items-center gap-3 text-sm text-ink-3 sm:items-end sm:text-right">
+                    <span>{f.institucion}</span>
+                    {f.logo && (
+                      <div className="relative h-16 w-36">
+                        <Image
+                          src={`/images/marcas/${f.logo}.webp`}
+                          alt=""
+                          fill
+                          sizes="144px"
+                          className="object-contain"
+                        />
+                      </div>
+                    )}
                   </dd>
                 </div>
               ))}

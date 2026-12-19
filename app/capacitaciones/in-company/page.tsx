@@ -122,16 +122,28 @@ export default function InCompanyPage() {
             <li key={t.slug}>
               <Link
                 href={`/capacitaciones/in-company/${t.slug}`}
-                className="group flex h-full cursor-pointer items-start justify-between gap-5 rounded-2xl border border-line bg-white p-6 transition-colors duration-200 hover:border-brand"
+                className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors duration-200 hover:border-brand"
               >
-                <span>
-                  <span className="eyebrow block text-ink-3">{t.eje}</span>
-                  <span className="mt-2 block font-semibold text-ink">
-                    {t.nombre}
+                <div className="relative aspect-video bg-brand-tint">
+                  <Image
+                    src={t.foto.src}
+                    alt={t.foto.alt}
+                    fill
+                    sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 600px"
+                    style={{ objectPosition: t.foto.pos }}
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 items-start justify-between gap-5 p-6">
+                  <span>
+                    <span className="eyebrow block text-ink-3">{t.eje}</span>
+                    <span className="mt-2 block font-semibold text-ink">
+                      {t.nombre}
+                    </span>
+                    <span className="mt-1.5 block text-sm text-ink-3">{t.texto}</span>
                   </span>
-                  <span className="mt-1.5 block text-sm text-ink-3">{t.texto}</span>
-                </span>
-                <ArrowIcon className="mt-1 h-5 w-5 shrink-0 text-brand-deep transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowIcon className="mt-1 h-5 w-5 shrink-0 text-brand-deep transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
               </Link>
             </li>
           ))}
